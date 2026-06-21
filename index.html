@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>แบบทดสอบปิดผนึก | VOCAB BEAT ม.6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-900:#0A0420;
+    --ink-800:#170B3A;
+    --ink-700:#231257;
+    --ink-600:#3C2378;
+    --gold:#FFB23D;
+    --gold-soft:#FFD166;
+    --teal:#00E5C7;
+    --rose:#FF3D77;
+    --violet:#B26BFF;
+    --sky:#3DA9FF;
+    --amber:#FF8A3D;
+    --cyan:#00D9FF;
+    --green:#4DFF8C;
+    --paper:#F5F2FF;
+    --paper-mute:#B6A9E0;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:var(--ink-900);
+    color:var(--paper);
+    font-family:'Sarabun', 'Tahoma', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    position:relative;
+  }
+  /* ---------- ambient background ---------- */
+  .bg-fx{ position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+  .blob{ position:absolute; border-radius:50%; filter:blur(80px); opacity:.38; will-change:transform; }
+  .blob-1{ width:480px; height:420px; background:var(--rose); top:-180px; left:-140px; animation:driftA 24s ease-in-out infinite alternate; }
+  .blob-2{ width:440px; height:420px; background:var(--cyan); top:40px; right:-180px; animation:driftB 27s ease-in-out infinite alternate; }
+  .blob-3{ width:480px; height:420px; background:var(--violet); bottom:-220px; left:18%; animation:driftC 30s ease-in-out infinite alternate; }
+  .blob-4{ width:360px; height:340px; background:var(--gold); top:34%; left:50%; animation:driftB 22s ease-in-out infinite alternate-reverse; opacity:.22; }
+  @keyframes driftA{ from{transform:translate(0,0) scale(1);} to{transform:translate(50px,40px) scale(1.08);} }
+  @keyframes driftB{ from{transform:translate(0,0) scale(1);} to{transform:translate(-40px,50px) scale(1.05);} }
+  @keyframes driftC{ from{transform:translate(0,0) scale(1);} to{transform:translate(40px,-30px) scale(1.06);} }
+  .grid-floor{
+    position:absolute; left:-20%; right:-20%; bottom:0; height:34vh;
+    background-image:
+      linear-gradient(rgba(255,61,119,.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,217,255,.32) 1px, transparent 1px);
+    background-size:100% 32px, 48px 100%;
+    transform:perspective(220px) rotateX(60deg);
+    transform-origin:bottom;
+    -webkit-mask-image:linear-gradient(to top, black 0%, transparent 88%);
+            mask-image:linear-gradient(to top, black 0%, transparent 88%);
+    opacity:.6;
+  }
+  .grain{
+    position:fixed; inset:-10px; z-index:4; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .eyebrow{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-size:11.5px;
+    color:var(--gold-soft);
+  }
+  h1,h2,h3{ font-family:'Kanit', sans-serif; margin:0; }
+  .hidden{ display:none !important; }
+  .wrap{ position:relative; z-index:1; max-width:760px; margin:0 auto; padding:28px 18px 60px; min-height:100vh; display:flex; flex-direction:column; }
+  .center-grow{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+
+  .gold-text{ background:linear-gradient(90deg, var(--rose), var(--gold-soft) 45%, var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  .brand-mark{ display:flex; align-items:center; gap:9px; }
+  .brand-mark svg{ flex:none; }
+
+
+  .reveal{ opacity:0; animation:revealUp .55s cubic-bezier(.2,.8,.3,1) forwards; }
+  @keyframes revealUp{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- game panel card ---------- */
+  .ticket-card{
+    position:relative;
+    background:
+      linear-gradient(180deg, var(--ink-800), #140A30) padding-box,
+      linear-gradient(135deg, var(--rose), var(--gold) 35%, var(--cyan) 70%, var(--violet)) border-box;
+    border:2px solid transparent;
+    border-radius:var(--radius);
+    box-shadow:0 24px 70px -28px rgba(0,0,0,.8), 0 0 50px -22px var(--rose), inset 0 1px 0 rgba(255,255,255,.04);
+    overflow:hidden;
+  }
+  .ticket-head{ padding:30px 26px 18px; }
+  .ticket-perf{ position:relative; height:0; border-top:2px dashed rgba(182,169,224,0.3); }
+  .ticket-perf::before, .ticket-perf::after{
+    content:""; position:absolute; top:50%; transform:translateY(-50%);
+    width:22px; height:22px; border-radius:50%; background:var(--ink-900);
+  }
+  .ticket-perf::before{ left:-11px; }
+  .ticket-perf::after{ right:-11px; }
+  .ticket-body{ padding:22px 26px 28px; }
+
+  .title-lg{ font-size:26px; font-weight:700; color:var(--paper); margin-top:8px; line-height:1.25; }
+  .subtitle{ color:var(--paper-mute); font-size:14.5px; margin-top:8px; line-height:1.6; }
+
+  /* ---------- form ---------- */
+  .field{ margin-top:16px; }
+  .field label{ display:block; font-size:13px; color:var(--paper-mute); margin-bottom:6px; font-weight:500; }
+  .field input, .field select{
+    width:100%; padding:13px 14px; border-radius:12px; border:1.5px solid var(--ink-600);
+    background:var(--ink-700); color:var(--paper); font-family:inherit; font-size:15.5px; outline:none;
+    transition:border-color .15s, box-shadow .15s;
+    appearance:none; -webkit-appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23B6A9E0'%3E%3Cpath d='M5.5 7.5l4.5 5 4.5-5z'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 12px center; padding-right:36px;
+  }
+  .field input:focus, .field select:focus{ border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,217,255,0.18); }
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .shake{ animation:shake .35s; }
+  @keyframes shake{ 10%,90%{transform:translateX(-1px)} 20%,80%{transform:translateX(2px)} 30%,50%,70%{transform:translateX(-4px)} 40%,60%{transform:translateX(4px)} }
+  .err-text{ color:var(--rose); font-size:12.5px; margin-top:6px; min-height:16px; }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    border:none; cursor:pointer; font-family:'Kanit', sans-serif; font-weight:600; font-size:15.5px;
+    border-radius:13px; padding:14px 18px; transition:transform .12s ease, filter .12s ease, background .12s;
+    clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+    letter-spacing:.01em;
+  }
+  .btn:active{ transform:scale(.97); }
+  .btn-block{ width:100%; }
+  .btn-gold{ position:relative; overflow:hidden; background:linear-gradient(115deg, var(--rose), var(--gold) 55%, var(--gold-soft)); color:#2A0A12; box-shadow:0 10px 26px -10px rgba(255,61,119,.6), 0 0 0 1px rgba(255,255,255,.08) inset; font-weight:700; }
+  .btn-gold:hover{ filter:brightness(1.08); }
+  .btn-gold::after{
+    content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
+    background:linear-gradient(115deg, transparent, rgba(255,255,255,.5), transparent);
+    transform:skewX(-18deg); transition:left .5s ease;
+  }
+  .btn-gold:hover::after{ left:130%; }
+  .btn-ghost{ background:var(--ink-700); color:var(--paper-mute); border:1.5px solid var(--ink-600); }
+  .btn-ghost:hover{ color:var(--paper); border-color:var(--cyan); }
+  .btn-danger{ background:linear-gradient(115deg, #ff6b9d, var(--rose)); color:#2a0a10; font-weight:700; }
+  .btn-small{ padding:9px 14px; font-size:13px; }
+  .lock-note{ display:flex; gap:8px; align-items:flex-start; margin-top:18px; padding:12px 13px; background:rgba(255,178,61,.07); border:1px solid rgba(255,178,61,.22); border-radius:12px; }
+  .lock-note svg{ flex:none; margin-top:1px; }
+  .lock-note p{ margin:0; font-size:12.5px; color:var(--paper-mute); line-height:1.6; }
+
+  .admin-link{ text-align:center; margin-top:18px; }
+  .admin-link button{ background:none; border:none; color:var(--paper-mute); font-size:12.5px; cursor:pointer; font-family:inherit; opacity:.7; }
+  .admin-link button:hover{ opacity:1; color:var(--gold-soft); }
+
+  /* ---------- quiz screen ---------- */
+  .quiz-top{ display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .stub{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:13px; color:#1A0A2E;
+    background:linear-gradient(135deg, var(--cyan), var(--violet)); border-radius:9px; padding:6px 11px; min-width:64px; text-align:center;
+    box-shadow:0 0 16px -4px var(--cyan);
+  }
+  .progress-track{ flex:1; display:flex; gap:3px; }
+  .seg{ flex:1; height:8px; border-radius:3px; background:var(--ink-700); border:1px solid var(--ink-600); transition:background .25s, box-shadow .25s; }
+  .seg.lit{ background:linear-gradient(90deg, var(--cyan), var(--gold-soft)); border-color:transparent; box-shadow:0 0 8px -1px var(--cyan); }
+  .fs-status{ display:flex; align-items:center; gap:5px; font-size:11px; color:var(--paper-mute); white-space:nowrap; }
+  .fs-dot{ width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green); }
+
+  .cat-badge{
+    display:inline-block; font-size:11.5px; font-weight:700; padding:6px 14px 6px 12px; margin-top:18px;
+    border:1px solid; letter-spacing:.02em; font-family:'Space Grotesk',sans-serif;
+    clip-path:polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px));
+  }
+  .q-hint{ font-size:12px; color:var(--paper-mute); margin-top:10px; }
+  .q-prompt{ margin-top:10px; line-height:1.45; word-break:break-word; }
+  .q-prompt.lang-en{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:25px; color:var(--paper); }
+  .q-prompt.lang-th{ font-family:'Kanit', sans-serif; font-weight:600; font-size:23px; color:var(--paper); }
+
+  .opt-list{ display:flex; flex-direction:column; gap:10px; margin-top:22px; }
+  .opt-btn{
+    text-align:left; padding:13px 15px; border-radius:14px; background:var(--ink-700); border:1.5px solid var(--ink-600);
+    color:var(--paper); font-family:'Sarabun', sans-serif; font-size:15px; cursor:pointer; transition:border-color .12s, background .12s, transform .08s;
+    display:flex; align-items:center; gap:12px;
+  }
+  .opt-btn:hover:not(:disabled){ border-color:var(--cyan); }
+  .opt-btn:active:not(:disabled){ transform:scale(.99); }
+  .opt-btn:disabled{ cursor:default; }
+  .opt-letter{
+    flex:none; width:30px; height:30px; border-radius:9px; background:var(--ink-600); color:var(--paper-mute);
+    display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif; font-weight:700;
+    font-size:13px; transition:background .12s, color .12s;
+  }
+  .ltr-0{ background:linear-gradient(145deg,var(--cyan),#0ea5c9); color:#04212b; }
+  .ltr-1{ background:linear-gradient(145deg,var(--rose),#c41f5e); color:#350515; }
+  .ltr-2{ background:linear-gradient(145deg,var(--gold-soft),var(--gold)); color:#2a1604; }
+  .ltr-3{ background:linear-gradient(145deg,var(--violet),#7b3fe0); color:#1d0d3a; }
+  .opt-text{ flex:1; }
+  .opt-icon{ flex:none; font-size:15px; opacity:0; transition:opacity .12s; }
+  .opt-correct{ background:rgba(0,229,199,.14); border-color:var(--teal); }
+  .opt-correct .opt-icon{ opacity:1; color:var(--teal); }
+  .opt-correct .opt-letter{ background:var(--teal); color:#06231f; }
+  .opt-wrong{ background:rgba(255,61,119,.14); border-color:var(--rose); }
+  .opt-wrong .opt-icon{ opacity:1; color:var(--rose); }
+  .opt-wrong .opt-letter{ background:var(--rose); color:#2a060b; }
+
+  .fade-in{ animation:fadeIn .28s ease both; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- result screen ---------- */
+  .result-top{ display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:14px; }
+  .seal-wrap{ position:relative; display:inline-block; margin-top:14px; margin-bottom:22px; }
+  .seal-wrap::before{
+    content:""; position:absolute; inset:-26px; border-radius:50%;
+    background:repeating-conic-gradient(currentColor 0deg 9deg, transparent 9deg 24deg);
+    opacity:.4;
+    -webkit-mask:radial-gradient(closest-side, transparent 64%, black 68%, black 100%);
+            mask:radial-gradient(closest-side, transparent 64%, black 68%, black 100%);
+    pointer-events:none;
+    animation:spinSlow 16s linear infinite;
+  }
+  @keyframes spinSlow{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+  .seal-wrap::after{
+    content:""; position:absolute; inset:-2px; border-radius:50%; border:2px solid currentColor; opacity:0;
+    animation:rippleOut 1s ease-out .35s 1 both; pointer-events:none;
+  }
+  @keyframes rippleOut{ 0%{ transform:scale(.82); opacity:.6; } 100%{ transform:scale(1.7); opacity:0; } }
+  .seal-ribbon{ position:absolute; bottom:-20px; left:50%; transform:translateX(-50%); display:flex; gap:7px; z-index:0; }
+  .seal-ribbon i{ width:20px; height:34px; display:block; background:currentColor; opacity:.65; clip-path:polygon(0 0,100% 0,100% 76%,50% 100%,0 76%); }
+  .seal-ribbon i:first-child{ transform:rotate(-10deg) translateY(2px); }
+  .seal-ribbon i:last-child{ transform:rotate(10deg) translateY(2px); }
+  .seal{
+    position:relative; z-index:1;
+    width:148px; height:148px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:3px double currentColor; transform:rotate(-6deg);
+    font-family:'Space Grotesk', sans-serif;
+    box-shadow:0 0 50px -8px currentColor;
+    animation:stampDown .45s cubic-bezier(.2,1.5,.4,1) both;
+  }
+  @keyframes stampDown{ 0%{opacity:0; transform:rotate(-22deg) scale(1.6);} 70%{opacity:1;} 100%{opacity:1; transform:rotate(-6deg) scale(1);} }
+  .confetti-piece{ position:fixed; top:38%; left:50%; width:8px; height:14px; z-index:60; pointer-events:none; opacity:0; }
+  @keyframes confettiFly{
+    0%{ opacity:1; transform:translate(0,0) rotate(0deg); }
+    100%{ opacity:0; transform:translate(var(--cx), var(--cy)) rotate(var(--cr)); }
+  }
+  .seal-score{ font-size:30px; font-weight:700; line-height:1; }
+  .seal-of{ font-size:12px; opacity:.8; margin-top:2px; }
+  .seal-gold{ color:var(--gold-soft); }
+  .seal-gold .seal{ background:rgba(255,178,61,.1); }
+  .seal-teal{ color:var(--teal); }
+  .seal-teal .seal{ background:rgba(0,229,199,.1); }
+  .seal-sky{ color:var(--sky); }
+  .seal-sky .seal{ background:rgba(61,169,255,.1); }
+  .seal-amber{ color:var(--amber); }
+  .seal-amber .seal{ background:rgba(255,138,61,.1); }
+  .grade-text{ margin-top:4px; font-size:18px; font-weight:600; font-family:'Kanit', sans-serif; }
+  .grade-sub{ color:var(--paper-mute); font-size:13.5px; margin-top:4px; }
+  .result-student{ margin-top:14px; font-size:12px; color:var(--paper-mute); background:var(--ink-700); border:1px solid var(--ink-600); padding:6px 14px; border-radius:99px; }
+
+  .flag-banner{ margin-top:18px; padding:12px 14px; border-radius:12px; background:rgba(255,61,119,.1); border:1px solid rgba(255,61,119,.35); font-size:13px; color:#ffc9d2; }
+  .viol-banner{ margin-top:18px; padding:12px 14px; border-radius:12px; background:rgba(255,138,61,.08); border:1px solid rgba(255,138,61,.3); font-size:13px; color:var(--amber); }
+
+  .breakdown{ margin-top:24px; }
+  .breakdown-row{ display:flex; align-items:center; gap:10px; margin-top:9px; }
+  .breakdown-label{ width:120px; font-size:12.5px; color:var(--paper-mute); flex:none; }
+  .breakdown-track{ flex:1; height:8px; border-radius:99px; background:var(--ink-700); overflow:hidden; }
+  .breakdown-fill{ height:100%; border-radius:99px; }
+  .breakdown-num{ width:42px; text-align:right; font-size:12px; color:var(--paper-mute); flex:none; }
+
+  .review-toggle{ margin-top:22px; width:100%; }
+  .review-list{ margin-top:14px; display:flex; flex-direction:column; gap:10px; }
+  .review-item{ padding:12px 13px; border-radius:12px; background:var(--ink-700); border-left:3px solid var(--ink-600); }
+  .review-item.ok{ border-left-color:var(--teal); }
+  .review-item.bad{ border-left-color:var(--rose); }
+  .review-q{ font-size:13.5px; color:var(--paper); font-weight:600; }
+  .review-a{ font-size:12.5px; color:var(--paper-mute); margin-top:5px; line-height:1.6; }
+  .review-a b{ color:var(--paper); }
+
+  /* ---------- lock overlay ---------- */
+  .lock-overlay{
+    position:fixed; inset:0; z-index:80; background:rgba(4,6,12,.92); backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center; padding:20px;
+  }
+  .lock-card{ max-width:380px; width:100%; background:var(--ink-800); border:1px solid rgba(255,61,119,.4); border-radius:18px; padding:28px 24px; text-align:center; }
+  .lock-icon{ width:54px; height:54px; border-radius:50%; background:rgba(255,61,119,.15); display:flex; align-items:center; justify-content:center; margin:0 auto; }
+  .lock-title{ font-family:'Kanit', sans-serif; font-weight:600; font-size:18px; margin-top:16px; }
+  .lock-reason{ color:var(--paper-mute); font-size:13.5px; margin-top:8px; line-height:1.6; }
+  .lock-count{ font-family:'Space Grotesk', sans-serif; font-size:12.5px; color:var(--rose); margin-top:10px; }
+
+  /* ---------- admin ---------- */
+  .admin-header{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .panel{ background:var(--ink-800); border:1px solid var(--ink-600); border-radius:18px; padding:20px; }
+  .stat-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px; }
+  .stat-card{ background:var(--ink-800); border:1px solid var(--ink-600); border-radius:14px; padding:14px 12px; }
+  .stat-num{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:21px; color:var(--gold-soft); }
+  .stat-label{ font-size:11px; color:var(--paper-mute); margin-top:3px; }
+  .admin-toolbar{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+  .admin-toolbar input, .admin-toolbar select{ background:var(--ink-700); border:1px solid var(--ink-600); border-radius:10px; color:var(--paper); padding:9px 12px; font-family:inherit; font-size:13.5px; }
+  .table-scroll{ overflow-x:auto; margin-top:16px; border-radius:14px; border:1px solid var(--ink-600); }
+  table{ width:100%; border-collapse:collapse; min-width:680px; font-size:13px; }
+  thead th{ text-align:left; background:var(--ink-700); color:var(--gold-soft); padding:10px 12px; font-weight:600; cursor:pointer; white-space:nowrap; position:sticky; top:0; }
+  tbody td{ padding:9px 12px; border-top:1px solid var(--ink-600); color:var(--paper); white-space:nowrap; }
+  tbody tr:hover{ background:rgba(255,255,255,.02); }
+  .pill{ display:inline-block; padding:3px 9px; border-radius:99px; font-size:11.5px; font-weight:600; }
+  .pill-ok{ background:rgba(0,229,199,.14); color:var(--teal); }
+  .pill-warn{ background:rgba(255,138,61,.14); color:var(--amber); }
+  .pill-bad{ background:rgba(255,61,119,.14); color:var(--rose); }
+  .row-del{ background:none; border:none; color:var(--paper-mute); cursor:pointer; font-size:13px; }
+  .row-del:hover{ color:var(--rose); }
+  .admin-empty{ text-align:center; padding:40px 10px; color:var(--paper-mute); font-size:13.5px; }
+  .admin-actions{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+
+  /* ---------- modal / toast ---------- */
+  .modal-overlay{ position:fixed; inset:0; background:rgba(4,6,12,.78); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; z-index:120; padding:20px; animation:fadeIn .18s ease; }
+  .modal-card{ background:var(--ink-800); border:1px solid var(--ink-600); border-radius:16px; padding:22px; max-width:340px; width:100%; }
+  .modal-card h3{ font-size:16px; }
+  .modal-msg{ font-size:13.5px; color:var(--paper-mute); margin-top:8px; line-height:1.6; }
+  .modal-input{ width:100%; margin-top:14px; padding:11px 13px; border-radius:10px; border:1px solid var(--ink-600); background:var(--ink-700); color:var(--paper); font-family:inherit; font-size:15px; outline:none; }
+  .modal-input:focus{ border-color:var(--gold); }
+  .modal-actions{ display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
+  .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(10px); background:var(--ink-700); border:1px solid var(--ink-600); color:var(--paper); padding:11px 18px; border-radius:99px; font-size:13px; opacity:0; transition:opacity .25s, transform .25s; z-index:130; }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @media (max-width:600px){
+    .stat-grid{ grid-template-columns:repeat(2,1fr); }
+    .row2{ grid-template-columns:1fr; }
+    .seal{ width:128px; height:128px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+  }
+  ::selection{ background:rgba(255,178,61,.35); }
+</style>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="grid-floor"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= START SCREEN ================= -->
+<div id="screenStart" class="wrap">
+  <div class="center-grow">
+    <div class="ticket-card">
+      <div class="ticket-head">
+        <span class="eyebrow brand-mark reveal" style="animation-delay:.05s;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#FFB23D" stroke-width="1.6"/><path d="M9 12.3l2 2 4-4.6" stroke="#FFB23D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Sealed Exam · ม.6 English
+        </span>
+        <h1 class="title-lg reveal" style="animation-delay:.13s;">แบบทดสอบปิดผนึก<br><span class="gold-text">VOCAB BEAT</span></h1>
+        <p class="subtitle reveal" style="animation-delay:.2s;">ทดสอบคำศัพท์ Vocab Beat Set 15 และสำนวนภาษาอังกฤษ 44 สำนวน &nbsp;•&nbsp; รวม 20 คะแนน &nbsp;•&nbsp; สุ่มข้อสอบใหม่ทุกครั้ง</p>
+      </div>
+      <div class="ticket-perf"></div>
+      <div class="ticket-body reveal" style="animation-delay:.28s;">
+        <div class="row2">
+          <div class="field">
+            <label for="fFirst">ชื่อ</label>
+            <input id="fFirst" type="text" placeholder="ชื่อจริง" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="fLast">นามสกุล</label>
+            <input id="fLast" type="text" placeholder="นามสกุล" autocomplete="off" />
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fNo">เลขที่</label>
+            <input id="fNo" type="number" min="1" max="60" placeholder="เช่น 12" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="fClass">ชั้น</label>
+            <select id="fClass">
+              <option value="" disabled selected>เลือกห้อง</option>
+              <option value="ม.6/1">ม.6/1</option>
+              <option value="ม.6/2">ม.6/2</option>
+              <option value="ม.6/3">ม.6/3</option>
+              <option value="ม.6/4">ม.6/4</option>
+            </select>
+          </div>
+        </div>
+        <div class="err-text" id="formErr"></div>
+        <button class="btn btn-gold btn-block" id="btnStart" style="margin-top:8px;">เริ่มทำข้อสอบ</button>
+
+        <div class="lock-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 10V8a6 6 0 1112 0v2M5 10h14a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9a1 1 0 011-1z" stroke="#FFB23D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p>เมื่อกด "เริ่มทำข้อสอบ" ระบบจะเข้าสู่โหมดเต็มจอและเปิดระบบป้องกันการทุจริต หากสลับหน้าจอ ออกจากโหมดเต็มจอ หรือพยายามคัดลอกข้อความ ระบบจะแจ้งเตือนและบันทึกไว้ให้คุณครูตรวจสอบ</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-link"><button id="btnOpenAdmin">สำหรับคุณครู — ห้องควบคุม</button></div>
+  </div>
+</div>
+
+<!-- ================= QUIZ SCREEN ================= -->
+<div id="screenQuiz" class="wrap hidden">
+  <div class="quiz-top">
+    <div class="stub"><span id="qIndex">1</span>/<span id="qTotal">20</span></div>
+    <div class="progress-track" id="progressTrack"></div>
+    <div class="fs-status"><span class="fs-dot"></span><span>ป้องกันทุจริต</span></div>
+  </div>
+
+  <div class="center-grow">
+    <div class="ticket-card fade-in" id="quizCard" style="margin-top:18px;">
+      <div class="ticket-body" style="padding-top:26px;">
+        <span class="cat-badge" id="qCatBadge"></span>
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="q-hint" id="qHint"></div>
+        <div class="opt-list" id="qOptions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RESULT SCREEN ================= -->
+<div id="screenResult" class="wrap hidden">
+  <div class="ticket-card">
+    <div class="ticket-head">
+      <span class="eyebrow">ผลการสอบ</span>
+      <div class="result-top">
+        <div class="seal-wrap" id="resultSealWrap">
+          <div class="seal" id="resultSeal">
+            <div class="seal-score" id="resultScore">0/20</div>
+            <div class="seal-of" id="resultPercent">0%</div>
+          </div>
+          <div class="seal-ribbon"><i></i><i></i></div>
+        </div>
+        <div class="grade-text" id="resultGrade"></div>
+        <div class="grade-sub" id="resultGradeSub"></div>
+        <div class="result-student" id="resultStudent"></div>
+      </div>
+      <div id="flagBanner" class="flag-banner hidden"></div>
+      <div id="violBanner" class="viol-banner hidden"></div>
+    </div>
+    <div class="ticket-perf"></div>
+    <div class="ticket-body">
+      <div class="breakdown" id="breakdownWrap">
+        <h3 style="font-size:14px; color:var(--paper-mute); font-weight:600;">สรุปผลตามหมวด</h3>
+        <div id="breakdownList"></div>
+      </div>
+
+      <button class="btn btn-ghost btn-block review-toggle" id="btnToggleReview">ดูเฉลยรายข้อ</button>
+      <div class="review-list hidden" id="reviewList"></div>
+
+      <button class="btn btn-gold btn-block" id="btnFinishReset" style="margin-top:22px;">เสร็จสิ้น — ส่งต่อให้คนถัดไป</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADMIN SCREEN ================= -->
+<div id="screenAdmin" class="wrap hidden">
+  <div class="admin-header">
+    <div>
+      <span class="eyebrow">ห้องควบคุม</span>
+      <h2 style="font-size:21px; margin-top:6px;">ผลสอบทั้งหมด</h2>
+    </div>
+    <button class="btn btn-ghost btn-small" id="btnAdminClose">← กลับหน้าแรก</button>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-num" id="stTotal">0</div><div class="stat-label">จำนวนผู้สอบ</div></div>
+    <div class="stat-card"><div class="stat-num" id="stAvg">0</div><div class="stat-label">คะแนนเฉลี่ย</div></div>
+    <div class="stat-card"><div class="stat-num" id="stMax">0</div><div class="stat-label">คะแนนสูงสุด</div></div>
+    <div class="stat-card"><div class="stat-num" id="stFlag">0</div><div class="stat-label">มีการแจ้งเตือน</div></div>
+  </div>
+
+  <div class="panel" style="margin-top:18px;">
+    <div class="admin-toolbar">
+      <input type="text" id="adminSearch" placeholder="ค้นหาชื่อ-นามสกุล..." style="flex:1; min-width:160px;" />
+      <select id="adminFilterClass">
+        <option value="">ทุกห้อง</option>
+        <option value="ม.6/1">ม.6/1</option>
+        <option value="ม.6/2">ม.6/2</option>
+        <option value="ม.6/3">ม.6/3</option>
+        <option value="ม.6/4">ม.6/4</option>
+      </select>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th data-key="timestamp">เวลา</th>
+            <th data-key="class">ห้อง</th>
+            <th data-key="no">เลขที่</th>
+            <th data-key="name">ชื่อ-นามสกุล</th>
+            <th data-key="score">คะแนน</th>
+            <th data-key="durationSec">เวลาที่ใช้</th>
+            <th data-key="violations">แจ้งเตือน</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="adminTbody"></tbody>
+      </table>
+    </div>
+    <div class="admin-empty hidden" id="adminEmpty">ยังไม่มีนักเรียนทำข้อสอบในเครื่องนี้</div>
+
+    <div class="admin-actions">
+      <button class="btn btn-ghost btn-small" id="btnExportCsv">ดาวน์โหลด CSV</button>
+      <button class="btn btn-danger btn-small" id="btnClearAll">ล้างข้อมูลทั้งหมด</button>
+    </div>
+    <p style="font-size:11.5px; color:var(--paper-mute); margin-top:14px; line-height:1.6;">ข้อมูลทั้งหมดบันทึกอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น (ไม่มีการส่งขึ้นเซิร์ฟเวอร์) หากล้างแคชเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหายไป — แนะนำให้ดาวน์โหลด CSV เก็บไว้หลังใช้งานทุกครั้ง</p>
+  </div>
+</div>
+
+<!-- ================= LOCK OVERLAY ================= -->
+<div id="lockOverlay" class="lock-overlay hidden">
+  <div class="lock-card">
+    <div class="lock-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 10V8a6 6 0 1112 0v2M5 10h14a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9a1 1 0 011-1z" stroke="#FF3D77" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="lock-title">ตรวจพบความผิดปกติ</div>
+    <div class="lock-reason" id="lockReason">ออกจากโหมดเต็มจอระหว่างทำข้อสอบ</div>
+    <div class="lock-count" id="lockCount">การแจ้งเตือนครั้งที่ 1 จาก 3</div>
+    <button class="btn btn-gold btn-block" id="btnResume" style="margin-top:20px;">กลับเข้าสู่การทำข้อสอบ</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ===================== DATA ===================== */
+var QUESTION_BANK = [
+  {e:"compound", t:"สารประกอบ", cat:"vocab"},
+  {e:"cautious", t:"รอบคอบ", cat:"vocab"},
+  {e:"furious", t:"โกรธมาก", cat:"vocab"},
+  {e:"poverty", t:"ยากจน", cat:"vocab"},
+  {e:"risky", t:"เสี่ยงอันตราย", cat:"vocab"},
+  {e:"authorize", t:"ให้อำนาจ", cat:"vocab"},
+  {e:"canvas", t:"ผ้าใบ", cat:"vocab"},
+  {e:"affection", t:"ความรักใคร่", cat:"vocab"},
+  {e:"abstract", t:"นามธรรม", cat:"vocab"},
+  {e:"fracture", t:"รอยแตก", cat:"vocab"},
+  {e:"activist", t:"นักกิจกรรม", cat:"vocab"},
+  {e:"accomplish", t:"ทำสำเร็จ", cat:"vocab"},
+  {e:"anonymous", t:"นิรนาม", cat:"vocab"},
+  {e:"adverse", t:"ตรงกันข้าม", cat:"vocab"},
+  {e:"assert", t:"ยืนยัน", cat:"vocab"},
+  {e:"acute", t:"เฉียบพลัน", cat:"vocab"},
+  {e:"beneficial", t:"เป็นประโยชน์", cat:"vocab"},
+  {e:"accusation", t:"การกล่าวโทษ", cat:"vocab"},
+  {e:"aftermath", t:"ควันหลง", cat:"vocab"},
+  {e:"adhere", t:"แนบติด", cat:"vocab"},
+  {e:"acid", t:"เป็นกรด", cat:"vocab"},
+  {e:"mourning", t:"เศร้าสลด", cat:"vocab"},
+  {e:"blessing", t:"ให้พร", cat:"vocab"},
+  {e:"consent", t:"ยินยอม", cat:"vocab"},
+
+  {e:"How do you do?", t:"สวัสดี (ทักทายเมื่อเจอกันครั้งแรก)", cat:"greet"},
+  {e:"How are you doing?", t:"คุณเป็นยังไงบ้าง", cat:"greet"},
+  {e:"How's it going?", t:"เป็นยังไงบ้าง", cat:"greet"},
+  {e:"What are you up to?", t:"คุณทำอะไรอยู่", cat:"greet"},
+  {e:"So far, so good.", t:"จนถึงตอนนี้ก็ดีอยู่นะ", cat:"greet"},
+  {e:"Can't complain.", t:"ก็ดี ไม่มีอะไรให้บ่น", cat:"greet"},
+  {e:"Never better.", t:"ดีมาก ไม่เคยดีขนาดนี้มาก่อน", cat:"greet"},
+  {e:"I've been better.", t:"ฉันรู้สึกไม่ค่อยดี", cat:"greet"},
+  {e:"Long time no see.", t:"ไม่ได้เจอกันนานมาก", cat:"greet"},
+  {e:"I haven't seen you for ages.", t:"ฉันไม่ได้เจอคุณมานานมาก", cat:"greet"},
+
+  {e:"I really appreciate it.", t:"ฉันขอบคุณ ซาบซึ้งจริงๆ", cat:"thanks"},
+  {e:"I can't thank you enough.", t:"ฉันขอบคุณมากๆ", cat:"thanks"},
+  {e:"I owe you one.", t:"ขอบคุณมาก ฉันติดค้างคุณแล้ว", cat:"thanks"},
+  {e:"I owe you big time.", t:"ขอบคุณมาก ติดค้างคุณครั้งใหญ่เลย", cat:"thanks"},
+  {e:"That's very kind of you.", t:"ขอบคุณมาก คุณใจดีมาก", cat:"thanks"},
+  {e:"I apologize.", t:"ฉันขอโทษ", cat:"thanks"},
+  {e:"My bad.", t:"ขอโทษ เป็นความผิดฉันเอง", cat:"thanks"},
+  {e:"My mistake.", t:"ขอโทษ เป็นความผิดของฉันเอง", cat:"thanks"},
+  {e:"I beg your pardon.", t:"ฉันขอโทษ (หรือช่วยพูดอีกครั้งได้ไหม)", cat:"thanks"},
+  {e:"I owe you an apology.", t:"ฉันติดค้างคำขอโทษคุณ", cat:"thanks"},
+
+  {e:"Can you do me a favor?", t:"คุณช่วยฉันหน่อยได้ไหม", cat:"help"},
+  {e:"Could you give me a hand?", t:"คุณช่วยฉันหน่อยได้ไหม", cat:"help"},
+  {e:"Could you lend me a hand?", t:"คุณช่วยฉันหน่อยได้ไหม", cat:"help"},
+  {e:"Can I be of help to you?", t:"มีอะไรให้ฉันช่วยคุณไหม", cat:"help"},
+  {e:"Is there anything I can do to help you?", t:"มีอะไรให้ฉันช่วยคุณไหม", cat:"help"},
+
+  {e:"How come?", t:"ทำไม", cat:"careful"},
+  {e:"Help yourself.", t:"เอาเลย หยิบเลย", cat:"careful"},
+  {e:"What a shame!", t:"น่าเสียดาย น่าสงสาร", cat:"careful"},
+  {e:"Shame on you!", t:"หน้าไม่อาย", cat:"careful"},
+  {e:"Do you have time?", t:"คุณพอมีเวลาบ้างไหม", cat:"careful"},
+  {e:"Do you have the time?", t:"ตอนนี้กี่โมงแล้ว", cat:"careful"},
+  {e:"I couldn't agree more.", t:"ฉันเห็นด้วยมากๆ", cat:"careful"},
+  {e:"I couldn't agree less.", t:"ฉันไม่เห็นด้วยเลย", cat:"careful"},
+  {e:"I couldn't be happier.", t:"ฉันมีความสุขมาก", cat:"careful"},
+  {e:"It couldn't be better.", t:"มันดีมาก", cat:"careful"},
+
+  {e:"Don't beat around the bush.", t:"อย่าพูดอ้อมค้อม", cat:"dont"},
+  {e:"Don't cry over spilled milk.", t:"อย่าเสียใจกับสิ่งที่ผ่านไปแล้ว", cat:"dont"},
+  {e:"Don't judge a book by its cover.", t:"อย่าตัดสินจากภายนอก", cat:"dont"},
+  {e:"Don't put all your eggs in one basket.", t:"อย่าทุ่มกับสิ่งเดียว", cat:"dont"},
+  {e:"Don't sweat the small stuff.", t:"อย่ากังวลกับเรื่องเล็กน้อย", cat:"dont"},
+
+  {e:"It's raining cats and dogs.", t:"ฝนตกหนักมาก", cat:"it"},
+  {e:"It costs an arm and a leg.", t:"มันราคาแพงมาก", cat:"it"},
+  {e:"It's not rocket science.", t:"มันไม่ใช่เรื่องยาก", cat:"it"},
+  {e:"It's not brain surgery.", t:"มันไม่ใช่เรื่องยาก", cat:"it"}
+];
+
+var CATEGORY_META = {
+  vocab:   {label:"คำศัพท์ Set 15",     color:"#FFB23D"},
+  greet:   {label:"ทักทาย",             color:"#00E5C7"},
+  thanks:  {label:"ขอบคุณ-ขอโทษ",       color:"#B26BFF"},
+  help:    {label:"ขอความช่วยเหลือ",    color:"#3DA9FF"},
+  careful: {label:"แปลระวัง",          color:"#FF8A3D"},
+  dont:    {label:"สำนวน Don't",        color:"#00D9FF"},
+  it:      {label:"สำนวน It / It's",    color:"#4DFF8C"}
+};
+
+var TOTAL_QUESTIONS = 20;
+var MAX_VIOLATIONS = 3;
+var ADMIN_PASSWORD = "7846";
+var STORAGE_KEY = "vocabbeat_m6_exam_results_v1";
+
+/* ===================== STATE ===================== */
+var state = {
+  student:{first:"",last:"",no:"",cls:""},
+  questions:[],
+  currentIndex:0,
+  score:0,
+  violations:0,
+  violationLog:[],
+  answered:[],
+  startTime:0,
+  inQuiz:false,
+  finished:false,
+  locked:false
+};
+var lastViolationTime = 0;
+var adminSort = {key:"score", dir:"desc"};
+
+/* ===================== HELPERS ===================== */
+function $(id){ return document.getElementById(id); }
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var tmp=a[i]; a[i]=a[j]; a[j]=tmp;
+  }
+  return a;
+}
+function showScreen(name){
+  ["screenStart","screenQuiz","screenResult","screenAdmin"].forEach(function(id){
+    $(id).classList.toggle("hidden", id.toLowerCase() !== ("screen"+name).toLowerCase());
+  });
+}
+
+/* ===================== FULLSCREEN (cross-browser) ===================== */
+function fsSupported(){
+  var el = document.documentElement;
+  return !!(el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen);
+}
+function requestFS(el){
+  var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+  if(fn){
+    try{
+      var p = fn.call(el);
+      if(p && p.catch) return p.catch(function(){});
+      return Promise.resolve();
+    }catch(e){ return Promise.resolve(); }
+  }
+  return Promise.resolve();
+}
+function exitFS(){
+  var fn = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+  if(fn && isFS()){ try{ fn.call(document); }catch(e){} }
+}
+function isFS(){
+  return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+}
+
+/* ===================== ANTI-CHEAT ===================== */
+function logViolation(reason){
+  var now = Date.now();
+  if(now - lastViolationTime < 1200) return;
+  if(!state.inQuiz || state.finished) return;
+  lastViolationTime = now;
+  state.violations++;
+  state.violationLog.push({reason:reason, time:new Date().toISOString()});
+
+  if(state.violations >= MAX_VIOLATIONS){
+    $("lockReason").textContent = reason + " — เกินจำนวนครั้งที่กำหนด กำลังส่งข้อสอบอัตโนมัติ";
+    $("lockCount").textContent = "การแจ้งเตือนครั้งที่ " + state.violations + " จาก " + MAX_VIOLATIONS;
+    $("btnResume").classList.add("hidden");
+    $("lockOverlay").classList.remove("hidden");
+    setTimeout(function(){
+      $("lockOverlay").classList.add("hidden");
+      $("btnResume").classList.remove("hidden");
+      finishExam(true);
+    }, 1400);
+  } else {
+    $("lockReason").textContent = reason;
+    $("lockCount").textContent = "การแจ้งเตือนครั้งที่ " + state.violations + " จาก " + MAX_VIOLATIONS;
+    $("lockOverlay").classList.remove("hidden");
+  }
+}
+
+$("btnResume").addEventListener("click", function(){
+  $("lockOverlay").classList.add("hidden");
+  if(fsSupported()) requestFS(document.documentElement);
+});
+
+["fullscreenchange","webkitfullscreenchange","mozfullscreenchange","MSFullscreenChange"].forEach(function(evt){
+  document.addEventListener(evt, function(){
+    if(state.inQuiz && fsSupported() && !isFS()){
+      logViolation("ออกจากโหมดเต็มจอระหว่างทำข้อสอบ");
+    }
+  });
+});
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden && state.inQuiz) logViolation("สลับหน้าจอ หรือ สลับแท็บระหว่างทำข้อสอบ");
+});
+window.addEventListener("blur", function(){
+  if(state.inQuiz) logViolation("ออกจากหน้าต่างทำข้อสอบ");
+});
+document.addEventListener("contextmenu", function(e){ if(state.inQuiz) e.preventDefault(); });
+document.addEventListener("selectstart", function(e){ if(state.inQuiz) e.preventDefault(); });
+document.addEventListener("copy", function(e){ if(state.inQuiz){ e.preventDefault(); logViolation("พยายามคัดลอกข้อความระหว่างทำข้อสอบ"); } });
+document.addEventListener("cut", function(e){ if(state.inQuiz) e.preventDefault(); });
+document.addEventListener("paste", function(e){ if(state.inQuiz) e.preventDefault(); });
+document.addEventListener("keydown", function(e){
+  if(!state.inQuiz) return;
+  var k = (e.key || "").toLowerCase();
+  var devtoolKey = e.key === "F12" || ((e.ctrlKey||e.metaKey) && e.shiftKey && (k==="i"||k==="j"||k==="c"));
+  var blockedCtrl = (e.ctrlKey||e.metaKey) && (k==="u"||k==="s"||k==="p"||k==="f"||k==="c"||k==="a");
+  if(devtoolKey || blockedCtrl){
+    e.preventDefault();
+    logViolation("พยายามใช้ปุ่มลัดต้องสงสัย (" + (e.key||"") + ")");
+  }
+});
+window.addEventListener("beforeunload", function(e){
+  if(state.inQuiz && !state.finished){ e.preventDefault(); e.returnValue=""; }
+});
+window.addEventListener("popstate", function(){
+  if(state.inQuiz && !state.finished){
+    history.pushState({exam:true}, "", location.href);
+    logViolation("พยายามกดปุ่มย้อนกลับระหว่างทำข้อสอบ");
+  }
+});
+
+/* ===================== QUIZ BUILD / RENDER ===================== */
+function buildQuiz(){
+  var pool = shuffle(QUESTION_BANK).slice(0, TOTAL_QUESTIONS);
+  state.questions = pool.map(function(item){
+    var askEnglish = Math.random() < 0.5; // true: show english, pick thai meaning
+    var promptText = askEnglish ? item.e : item.t;
+    var correctAnswer = askEnglish ? item.t : item.e;
+    var seen = {};
+    seen[correctAnswer.trim().toLowerCase()] = true;
+    var distractors = [];
+    var others = shuffle(QUESTION_BANK.filter(function(x){ return x !== item; }));
+    for(var i=0;i<others.length && distractors.length<3;i++){
+      var val = askEnglish ? others[i].t : others[i].e;
+      var key = val.trim().toLowerCase();
+      if(!seen[key]){ seen[key]=true; distractors.push(val); }
+    }
+    return {
+      prompt: promptText,
+      askEnglish: askEnglish,
+      correctAnswer: correctAnswer,
+      options: shuffle([correctAnswer].concat(distractors)),
+      cat: item.cat
+    };
+  });
+}
+
+function renderQuestion(){
+  var q = state.questions[state.currentIndex];
+  $("qIndex").textContent = state.currentIndex + 1;
+  Array.prototype.forEach.call($("progressTrack").children, function(seg, i){
+    seg.classList.toggle("lit", i < state.currentIndex);
+  });
+
+  var meta = CATEGORY_META[q.cat];
+  var badge = $("qCatBadge");
+  badge.textContent = meta.label;
+  badge.style.color = meta.color;
+  badge.style.borderColor = meta.color + "66";
+  badge.style.background = meta.color + "1c";
+
+  var promptEl = $("qPrompt");
+  promptEl.textContent = q.prompt;
+  promptEl.className = "q-prompt " + (q.askEnglish ? "lang-th" : "lang-en");
+  promptEl.style.textShadow = "0 0 26px " + meta.color + "55";
+
+  $("qHint").textContent = q.askEnglish ? "เลือกความหมายภาษาไทยที่ถูกต้อง" : "เลือกวลีภาษาอังกฤษที่ตรงความหมาย";
+
+  var THAI_LETTERS = ["ก","ข","ค","ง"];
+  var optWrap = $("qOptions");
+  optWrap.innerHTML = "";
+  q.options.forEach(function(opt, i){
+    var btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.type = "button";
+    btn.dataset.value = opt;
+    var letter = document.createElement("span");
+    letter.className = "opt-letter ltr-" + i;
+    letter.textContent = THAI_LETTERS[i] || (i+1);
+    var span = document.createElement("span");
+    span.className = "opt-text";
+    span.textContent = opt;
+    var icon = document.createElement("span");
+    icon.className = "opt-icon";
+    icon.textContent = "";
+    btn.appendChild(letter);
+    btn.appendChild(span);
+    btn.appendChild(icon);
+    btn.addEventListener("click", function(){ selectOption(opt, btn); });
+    optWrap.appendChild(btn);
+  });
+
+  var card = $("quizCard");
+  card.classList.remove("fade-in");
+  void card.offsetWidth;
+  card.classList.add("fade-in");
+}
+
+function selectOption(opt, btnEl){
+  if(state.locked) return;
+  state.locked = true;
+  var q = state.questions[state.currentIndex];
+  var correct = (opt === q.correctAnswer);
+  if(correct) state.score++;
+  state.answered.push({ prompt:q.prompt, askEnglish:q.askEnglish, correctAnswer:q.correctAnswer, chosen:opt, correct:correct, cat:q.cat });
+
+  Array.prototype.forEach.call($("qOptions").children, function(b){
+    b.disabled = true;
+    var label = b.dataset.value;
+    var icon = b.lastChild;
+    if(label === q.correctAnswer){ b.classList.add("opt-correct"); icon.textContent = "✓"; }
+    else if(b === btnEl){ b.classList.add("opt-wrong"); icon.textContent = "✕"; }
+  });
+
+  setTimeout(function(){
+    state.locked = false;
+    state.currentIndex++;
+    if(state.currentIndex >= TOTAL_QUESTIONS) finishExam(false);
+    else renderQuestion();
+  }, 800);
+}
+
+function startExam(){
+  var first = $("fFirst").value.trim();
+  var last = $("fLast").value.trim();
+  var no = $("fNo").value.trim();
+  var cls = $("fClass").value;
+  if(!first || !last || !no || !cls){
+    $("formErr").textContent = "กรุณากรอกข้อมูลให้ครบทุกช่อง";
+    var card = $("screenStart").querySelector(".ticket-card");
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    return;
+  }
+  $("formErr").textContent = "";
+  state.student = {first:first, last:last, no:no, cls:cls};
+  buildQuiz();
+  state.currentIndex = 0;
+  state.score = 0;
+  state.violations = 0;
+  state.violationLog = [];
+  state.answered = [];
+  state.finished = false;
+  state.inQuiz = true;
+  state.startTime = Date.now();
+  var track = $("progressTrack");
+  track.innerHTML = "";
+  for(var i=0;i<TOTAL_QUESTIONS;i++){
+    var seg = document.createElement("div");
+    seg.className = "seg";
+    track.appendChild(seg);
+  }
+  showScreen("Quiz");
+  renderQuestion();
+  try{ history.pushState({exam:true}, "", location.href); }catch(e){}
+  if(fsSupported()) requestFS(document.documentElement);
+}
+
+/* ===================== RESULT ===================== */
+function saveResult(record){
+  var all = loadResults();
+  all.push(record);
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(all)); }catch(e){}
+}
+function loadResults(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }catch(e){ return []; }
+}
+
+function finishExam(flagged){
+  state.inQuiz = false;
+  state.finished = true;
+  var durationSec = Math.round((Date.now()-state.startTime)/1000);
+  var record = {
+    id: Date.now() + "-" + Math.random().toString(36).slice(2,7),
+    first: state.student.first,
+    last: state.student.last,
+    no: state.student.no,
+    cls: state.student.cls,
+    score: state.score,
+    total: TOTAL_QUESTIONS,
+    violations: state.violations,
+    flagged: !!flagged,
+    durationSec: durationSec,
+    timestamp: new Date().toISOString()
+  };
+  saveResult(record);
+  $("lockOverlay").classList.add("hidden");
+  exitFS();
+  showScreen("Result");
+  renderResult(record);
+}
+
+var CONFETTI_COLORS = ["#FF3D77","#00D9FF","#FFD166","#B26BFF","#4DFF8C","#3DA9FF"];
+function fireConfetti(){
+  var n = 26;
+  for(var i=0;i<n;i++){
+    var el = document.createElement("div");
+    el.className = "confetti-piece";
+    var angle = Math.random()*Math.PI*2;
+    var dist = 90 + Math.random()*150;
+    var cx = Math.cos(angle)*dist;
+    var cy = Math.sin(angle)*dist*0.7 - 40;
+    el.style.setProperty("--cx", cx.toFixed(0)+"px");
+    el.style.setProperty("--cy", cy.toFixed(0)+"px");
+    el.style.setProperty("--cr", (Math.random()*520-260).toFixed(0)+"deg");
+    el.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+    el.style.borderRadius = (Math.random()<0.5) ? "50%" : "2px";
+    el.style.animation = "confettiFly " + (0.9+Math.random()*0.6).toFixed(2) + "s ease-out " + (Math.random()*0.15).toFixed(2) + "s forwards";
+    document.body.appendChild(el);
+    (function(node){ setTimeout(function(){ node.remove(); }, 1800); })(el);
+  }
+}
+
+function renderResult(record){
+  var pct = Math.round(record.score/record.total*100);
+  $("resultScore").textContent = record.score + "/" + record.total;
+  $("resultPercent").textContent = pct + "%";
+  $("resultStudent").textContent = record.first + " " + record.last + " · เลขที่ " + record.no + " · " + record.cls;
+
+  var sealWrap = $("resultSealWrap");
+  sealWrap.className = "seal-wrap";
+  void sealWrap.offsetWidth;
+  var gradeText, gradeSub, sealClass;
+  if(pct >= 90){ gradeText="ยอดเยี่ยมมาก 🏅"; gradeSub="แม่นทั้งคำศัพท์และสำนวน รักษามาตรฐานนี้ไว้นะ"; sealClass="seal-gold"; }
+  else if(pct >= 70){ gradeText="ดีมาก 👍"; gradeSub="พื้นฐานแน่น เหลืออีกนิดเดียวถึงเต็ม"; sealClass="seal-teal"; }
+  else if(pct >= 50){ gradeText="ผ่านเกณฑ์ 🙂"; gradeSub="ลองทบทวนสำนวนที่พลาดอีกรอบ"; sealClass="seal-sky"; }
+  else{ gradeText="ควรทบทวนเพิ่มเติม 📘"; gradeSub="กลับไปอ่านชีท Vocab Beat และสำนวนอีกครั้งนะ"; sealClass="seal-amber"; }
+  sealWrap.classList.add(sealClass);
+  $("resultGrade").textContent = gradeText;
+  $("resultGradeSub").textContent = gradeSub;
+  if(pct >= 70 && !record.flagged) fireConfetti();
+
+  var flagBanner = $("flagBanner");
+  if(record.flagged){
+    flagBanner.classList.remove("hidden");
+    flagBanner.textContent = "⚠ ข้อสอบฉบับนี้ถูกส่งอัตโนมัติเนื่องจากตรวจพบการแจ้งเตือนเกิน " + MAX_VIOLATIONS + " ครั้ง กรุณาให้ครูตรวจสอบ";
+  } else { flagBanner.classList.add("hidden"); }
+
+  var violBanner = $("violBanner");
+  if(!record.flagged && record.violations > 0){
+    violBanner.classList.remove("hidden");
+    violBanner.textContent = "มีการแจ้งเตือนระหว่างทำข้อสอบ " + record.violations + " ครั้ง";
+  } else { violBanner.classList.add("hidden"); }
+
+  // breakdown
+  var tally = {};
+  state.answered.forEach(function(a){
+    if(!tally[a.cat]) tally[a.cat] = {correct:0, total:0};
+    tally[a.cat].total++;
+    if(a.correct) tally[a.cat].correct++;
+  });
+  var bWrap = $("breakdownList");
+  bWrap.innerHTML = "";
+  Object.keys(tally).forEach(function(cat){
+    var meta = CATEGORY_META[cat];
+    var t = tally[cat];
+    var row = document.createElement("div");
+    row.className = "breakdown-row";
+    row.innerHTML =
+      '<div class="breakdown-label">'+meta.label+'</div>' +
+      '<div class="breakdown-track"><div class="breakdown-fill" style="width:'+(t.correct/t.total*100)+'%; background:'+meta.color+';"></div></div>' +
+      '<div class="breakdown-num">'+t.correct+'/'+t.total+'</div>';
+    bWrap.appendChild(row);
+  });
+
+  // review
+  var reviewWrap = $("reviewList");
+  reviewWrap.innerHTML = "";
+  state.answered.forEach(function(a, idx){
+    var item = document.createElement("div");
+    item.className = "review-item " + (a.correct ? "ok" : "bad");
+    var qSide = a.askEnglish ? "EN → TH" : "TH → EN";
+    item.innerHTML =
+      '<div class="review-q">ข้อ '+(idx+1)+' ('+qSide+'): '+escapeHtml(a.prompt)+'</div>' +
+      '<div class="review-a">เฉลย: <b>'+escapeHtml(a.correctAnswer)+'</b>' +
+      (a.correct ? '' : ' · คำตอบที่เลือก: <b style="color:var(--rose)">'+escapeHtml(a.chosen)+'</b>') +
+      '</div>';
+    reviewWrap.appendChild(item);
+  });
+  reviewWrap.classList.add("hidden");
+  $("btnToggleReview").textContent = "ดูเฉลยรายข้อ";
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+
+$("btnToggleReview").addEventListener("click", function(){
+  var rl = $("reviewList");
+  var hidden = rl.classList.toggle("hidden");
+  $("btnToggleReview").textContent = hidden ? "ดูเฉลยรายข้อ" : "ซ่อนเฉลย";
+});
+
+$("btnFinishReset").addEventListener("click", function(){
+  $("fFirst").value = ""; $("fLast").value = ""; $("fNo").value = ""; $("fClass").value = "";
+  showScreen("Start");
+});
+
+/* ===================== MODAL / TOAST (no external deps) ===================== */
+function showPrompt(title, inputType){
+  return new Promise(function(resolve){
+    var overlay = document.createElement("div");
+    overlay.className = "modal-overlay";
+    overlay.innerHTML =
+      '<div class="modal-card">' +
+        '<h3>'+escapeHtml(title)+'</h3>' +
+        '<input type="'+inputType+'" class="modal-input" id="mdInput" />' +
+        '<div class="modal-actions">' +
+          '<button class="btn btn-ghost btn-small" id="mdCancel">ยกเลิก</button>' +
+          '<button class="btn btn-gold btn-small" id="mdOk">ตกลง</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    var input = overlay.querySelector("#mdInput");
+    setTimeout(function(){ input.focus(); }, 30);
+    function close(val){ overlay.remove(); resolve(val); }
+    overlay.querySelector("#mdCancel").addEventListener("click", function(){ close(null); });
+    overlay.querySelector("#mdOk").addEventListener("click", function(){ close(input.value); });
+    input.addEventListener("keydown", function(e){ if(e.key === "Enter") close(input.value); });
+  });
+}
+function showConfirm(title, message){
+  return new Promise(function(resolve){
+    var overlay = document.createElement("div");
+    overlay.className = "modal-overlay";
+    overlay.innerHTML =
+      '<div class="modal-card">' +
+        '<h3>'+escapeHtml(title)+'</h3>' +
+        '<p class="modal-msg">'+escapeHtml(message)+'</p>' +
+        '<div class="modal-actions">' +
+          '<button class="btn btn-ghost btn-small" id="mdCancel">ยกเลิก</button>' +
+          '<button class="btn btn-danger btn-small" id="mdOk">ยืนยัน</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    function close(val){ overlay.remove(); resolve(val); }
+    overlay.querySelector("#mdCancel").addEventListener("click", function(){ close(false); });
+    overlay.querySelector("#mdOk").addEventListener("click", function(){ close(true); });
+  });
+}
+function toast(msg){
+  var t = document.createElement("div");
+  t.className = "toast";
+  t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(function(){ t.classList.add("show"); });
+  setTimeout(function(){
+    t.classList.remove("show");
+    setTimeout(function(){ t.remove(); }, 300);
+  }, 2200);
+}
+
+/* ===================== ADMIN ===================== */
+$("btnOpenAdmin").addEventListener("click", function(){
+  showPrompt("ใส่รหัสผ่านสำหรับครู", "password").then(function(pw){
+    if(pw === null) return;
+    if(pw === ADMIN_PASSWORD){
+      showScreen("Admin");
+      renderAdmin();
+    } else {
+      toast("รหัสผ่านไม่ถูกต้อง");
+    }
+  });
+});
+$("btnAdminClose").addEventListener("click", function(){ showScreen("Start"); });
+
+function getFilteredSortedResults(){
+  var all = loadResults();
+  var search = $("adminSearch").value.trim().toLowerCase();
+  var clsFilter = $("adminFilterClass").value;
+  var filtered = all.filter(function(r){
+    var name = (r.first + " " + r.last).toLowerCase();
+    var matchSearch = !search || name.indexOf(search) !== -1;
+    var matchClass = !clsFilter || r.cls === clsFilter;
+    return matchSearch && matchClass;
+  });
+  filtered.sort(function(a,b){
+    var k = adminSort.key, dir = adminSort.dir === "asc" ? 1 : -1;
+    var va, vb;
+    if(k === "name"){ va = a.first+a.last; vb = b.first+b.last; }
+    else { va = a[k]; vb = b[k]; }
+    if(va < vb) return -1*dir;
+    if(va > vb) return 1*dir;
+    return 0;
+  });
+  return filtered;
+}
+
+function renderAdmin(){
+  var all = loadResults();
+  $("stTotal").textContent = all.length;
+  $("stAvg").textContent = all.length ? (all.reduce(function(s,r){return s+r.score;},0)/all.length).toFixed(1) : "0";
+  $("stMax").textContent = all.length ? Math.max.apply(null, all.map(function(r){return r.score;})) : "0";
+  $("stFlag").textContent = all.filter(function(r){ return r.flagged || r.violations>0; }).length;
+
+  var rows = getFilteredSortedResults();
+  var tbody = $("adminTbody");
+  tbody.innerHTML = "";
+  $("adminEmpty").classList.toggle("hidden", rows.length>0);
+
+  rows.forEach(function(r){
+    var tr = document.createElement("tr");
+    var dt = new Date(r.timestamp);
+    var timeStr = dt.toLocaleDateString("th-TH") + " " + dt.toLocaleTimeString("th-TH", {hour:"2-digit", minute:"2-digit"});
+    var mins = Math.floor(r.durationSec/60), secs = r.durationSec%60;
+    var pillClass = r.flagged ? "pill-bad" : (r.violations>0 ? "pill-warn" : "pill-ok");
+    var pillText = r.flagged ? "ตัดสิทธิ์" : (r.violations>0 ? (r.violations+" ครั้ง") : "ปกติ");
+    tr.innerHTML =
+      '<td>'+timeStr+'</td>' +
+      '<td>'+escapeHtml(r.cls)+'</td>' +
+      '<td>'+escapeHtml(r.no)+'</td>' +
+      '<td>'+escapeHtml(r.first)+' '+escapeHtml(r.last)+'</td>' +
+      '<td><b>'+r.score+'</b>/'+r.total+'</td>' +
+      '<td>'+mins+':'+(secs<10?"0":"")+secs+'</td>' +
+      '<td><span class="pill '+pillClass+'">'+pillText+'</span></td>' +
+      '<td><button class="row-del" data-id="'+r.id+'">ลบ</button></td>';
+    tbody.appendChild(tr);
+  });
+
+  Array.prototype.forEach.call(tbody.querySelectorAll(".row-del"), function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-id");
+      showConfirm("ลบรายการนี้?", "ข้อมูลผลสอบของนักเรียนคนนี้จะถูกลบอย่างถาวร").then(function(ok){
+        if(!ok) return;
+        var all2 = loadResults().filter(function(r){ return r.id !== id; });
+        try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(all2)); }catch(e){}
+        renderAdmin();
+      });
+    });
+  });
+}
+
+$("adminSearch").addEventListener("input", renderAdmin);
+$("adminFilterClass").addEventListener("change", renderAdmin);
+
+Array.prototype.forEach.call(document.querySelectorAll("thead th[data-key]"), function(th){
+  th.addEventListener("click", function(){
+    var key = th.getAttribute("data-key");
+    if(adminSort.key === key){ adminSort.dir = adminSort.dir === "asc" ? "desc" : "asc"; }
+    else { adminSort.key = key; adminSort.dir = "desc"; }
+    renderAdmin();
+  });
+});
+
+$("btnExportCsv").addEventListener("click", function(){
+  var all = loadResults();
+  if(!all.length){ toast("ยังไม่มีข้อมูลให้ดาวน์โหลด"); return; }
+  var header = ["วันที่เวลา","ห้อง","เลขที่","ชื่อ","นามสกุล","คะแนน","เต็ม","เปอร์เซ็นต์","เวลาที่ใช้(วินาที)","จำนวนแจ้งเตือน","ถูกตัดสิทธิ์"];
+  var lines = [header.join(",")];
+  all.forEach(function(r){
+    var pct = Math.round(r.score/r.total*100);
+    var row = [
+      new Date(r.timestamp).toLocaleString("th-TH"),
+      r.cls, r.no, r.first, r.last, r.score, r.total, pct+"%", r.durationSec, r.violations, r.flagged ? "ใช่":"ไม่"
+    ].map(function(v){
+      var s = String(v).replace(/"/g,'""');
+      return /[,"\n]/.test(s) ? '"'+s+'"' : s;
+    });
+    lines.push(row.join(","));
+  });
+  var csv = "\uFEFF" + lines.join("\r\n");
+  var blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "ผลสอบ_VocabBeat_" + new Date().toISOString().slice(0,10) + ".csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+$("btnClearAll").addEventListener("click", function(){
+  showConfirm("ล้างข้อมูลทั้งหมด?", "ผลสอบทุกรายการในเครื่องนี้จะถูกลบอย่างถาวร แนะนำให้ดาวน์โหลด CSV ก่อนลบ").then(function(ok){
+    if(!ok) return;
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    renderAdmin();
+    toast("ล้างข้อมูลเรียบร้อย");
+  });
+});
+
+/* ===================== INIT ===================== */
+$("btnStart").addEventListener("click", startExam);
+showScreen("Start");
+</script>
+</body>
+</html>
