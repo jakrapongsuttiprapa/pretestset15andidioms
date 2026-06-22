@@ -80,6 +80,40 @@
 
   .brand-mark{ display:flex; align-items:center; gap:9px; }
   .brand-mark svg{ flex:none; }
+  .mascot{ display:inline-flex; margin-left:2px; animation:mascotBob 2.4s ease-in-out infinite; }
+  @keyframes mascotBob{ 0%,100%{ transform:translateY(0) rotate(0deg);} 50%{ transform:translateY(-3px) rotate(-4deg);} }
+
+  /* ---------- splash ---------- */
+  #splash{
+    position:fixed; inset:0; z-index:200; background:var(--ink-900);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    transition:opacity .4s ease, visibility .4s ease;
+  }
+  #splash.fade-out{ opacity:0; visibility:hidden; pointer-events:none; }
+  .splash-mark{ animation:mascotBob 1.6s ease-in-out infinite; filter:drop-shadow(0 0 14px rgba(255,209,102,.6)); }
+  .splash-text{ font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:.12em; font-size:18px;
+    background:linear-gradient(90deg, var(--rose), var(--gold-soft), var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .splash-dots{ display:flex; gap:6px; }
+  .splash-dots span{ width:7px; height:7px; border-radius:50%; background:var(--paper-mute); animation:dotPulse 1.1s ease-in-out infinite; }
+  .splash-dots span:nth-child(2){ animation-delay:.15s; }
+  .splash-dots span:nth-child(3){ animation-delay:.3s; }
+  @keyframes dotPulse{ 0%,100%{ opacity:.25; transform:scale(.8);} 50%{ opacity:1; transform:scale(1.15); background:var(--cyan);} }
+
+  /* ---------- sound toggle ---------- */
+  .sound-toggle{
+    position:fixed; top:16px; right:16px; z-index:50; width:38px; height:38px; border-radius:11px;
+    background:var(--ink-700); border:1.5px solid var(--ink-600); color:var(--paper-mute);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; transition:color .15s, border-color .15s;
+  }
+  .sound-toggle:hover{ color:var(--cyan); border-color:var(--cyan); }
+
+  /* ---------- floating decorative icons ---------- */
+  .floaty{ position:absolute; color:rgba(255,255,255,.5); font-size:18px; opacity:.35; animation:floatUp 9s ease-in-out infinite; }
+  .floaty-1{ top:14%; left:10%; color:var(--gold-soft); animation-duration:8s; }
+  .floaty-2{ top:60%; left:84%; color:var(--cyan); animation-duration:10s; animation-delay:1s; }
+  .floaty-3{ top:78%; left:14%; color:var(--rose); animation-duration:11s; animation-delay:2s; }
+  .floaty-4{ top:22%; left:86%; color:var(--violet); animation-duration:9.5s; animation-delay:.5s; }
+  @keyframes floatUp{ 0%,100%{ transform:translateY(0) rotate(0deg); opacity:.25;} 50%{ transform:translateY(-22px) rotate(12deg); opacity:.55;} }
 
 
   .reveal{ opacity:0; animation:revealUp .55s cubic-bezier(.2,.8,.3,1) forwards; }
@@ -170,6 +204,20 @@
   .fs-status{ display:flex; align-items:center; gap:5px; font-size:11px; color:var(--paper-mute); white-space:nowrap; }
   .fs-dot{ width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green); }
 
+  .quiz-meta{ display:flex; align-items:center; justify-content:space-between; margin-top:9px; font-family:'Space Grotesk',sans-serif; font-size:12px; }
+  .streak{ display:flex; align-items:center; gap:5px; color:var(--gold-soft); font-weight:700; opacity:0; transition:opacity .25s, transform .25s; transform:scale(.9); }
+  .streak.show{ opacity:1; transform:scale(1); }
+  .streak.hot{ color:var(--rose); text-shadow:0 0 12px rgba(255,61,119,.7); }
+  .timer{ color:var(--paper-mute); font-variant-numeric:tabular-nums; }
+  .practice-chip{ font-size:10.5px; font-weight:700; color:var(--ink-900); background:var(--cyan); padding:3px 9px; border-radius:99px; margin-left:8px; letter-spacing:.03em; }
+
+  .hint-badge{ display:inline-flex; align-items:center; gap:6px; background:rgba(255,214,102,.15); border:1px solid rgba(255,214,102,.4); color:#ffd666; padding:6px 12px; border-radius:99px; font-size:12px; font-weight:600; cursor:pointer; transition:all .2s; }
+  .hint-badge:hover:not(.empty){ background:rgba(255,214,102,.25); transform:scale(1.05); }
+  .hint-badge.empty{ opacity:.35; cursor:not-allowed; }
+
+  .streak-badge{ background:linear-gradient(135deg, var(--rose), var(--gold-soft)); color:#1a0a2e; padding:6px 12px; border-radius:99px; font-weight:700; font-family:'Space Grotesk',sans-serif; font-size:13px; display:inline-flex; align-items:center; gap:4px; }
+
+
   .cat-badge{
     display:inline-block; font-size:11.5px; font-weight:700; padding:6px 14px 6px 12px; margin-top:18px;
     border:1px solid; letter-spacing:.02em; font-family:'Space Grotesk',sans-serif;
@@ -246,6 +294,60 @@
     0%{ opacity:1; transform:translate(0,0) rotate(0deg); }
     100%{ opacity:0; transform:translate(var(--cx), var(--cy)) rotate(var(--cr)); }
   }
+
+  /* ---------- feature enhancements ---------- */
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--ink-800); border-radius:99px; }
+  ::-webkit-scrollbar-thumb{ background:linear-gradient(180deg, var(--cyan), var(--violet)); border-radius:99px; }
+  ::-webkit-scrollbar-thumb:hover{ background:linear-gradient(180deg, var(--violet), var(--cyan)); }
+
+  .glass-panel{
+    background:rgba(35,18,87,.4); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,217,102,.15);
+    border-radius:18px; padding:20px;
+  }
+
+  @keyframes countUp{ from{ opacity:0; transform:scale(.8); } to{ opacity:1; transform:scale(1); } }
+  .score-counter{ animation:countUp .4s cubic-bezier(.2,1.2,.3,1) forwards; }
+
+  @keyframes particleFly{
+    0%{ opacity:1; transform:translate(0,0) scale(1); }
+    100%{ opacity:0; transform:translate(var(--px), var(--py)) scale(0); }
+  }
+  .particle{ position:fixed; z-index:50; width:12px; height:12px; border-radius:50%; animation:particleFly .7s ease-out forwards; pointer-events:none; }
+
+  @keyframes badgePulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.12); } }
+  .badge-pulse{ animation:badgePulse .5s ease-in-out; }
+
+  @keyframes fadeInUp{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:translateY(0); } }
+  .fade-up{ animation:fadeInUp .3s ease both; }
+
+  .btn:hover{ transform:scale(1.04); }
+
+  .settings-btn{ position:fixed; bottom:24px; right:20px; z-index:70; width:50px; height:50px; border-radius:50%; background:linear-gradient(135deg, var(--cyan), var(--violet)); border:none; color:white; font-weight:700; cursor:pointer; box-shadow:0 8px 24px rgba(0,217,255,.3); }
+  .settings-btn:hover{ transform:scale(1.1) rotate(15deg); box-shadow:0 12px 32px rgba(0,217,255,.5); }
+
+  .modal-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,.7); backdrop-filter:blur(4px); z-index:90; display:flex; align-items:center; justify-content:center; }
+  .keyboard-help-modal{ background:var(--ink-800); border:2px solid var(--cyan); border-radius:20px; padding:28px; max-width:420px; width:90%; max-height:80vh; overflow-y:auto; }
+  .keyboard-help-modal h2{ color:var(--cyan); margin-bottom:16px; }
+  .keyboard-help-item{ display:flex; gap:12px; margin-bottom:12px; font-size:13px; }
+  .keyboard-help-item kbd{ background:var(--ink-700); border:1px solid var(--cyan); padding:4px 8px; border-radius:6px; font-family:'Space Grotesk',monospace; color:var(--cyan); min-width:48px; text-align:center; flex:none; }
+  .keyboard-help-item span{ color:var(--paper-mute); flex:1; }
+
+  .hint-badge{ display:inline-flex; align-items:center; gap:6px; background:rgba(255,214,102,.15); border:1px solid rgba(255,214,102,.4); color:#ffd666; padding:6px 12px; border-radius:99px; font-size:12px; font-weight:600; }
+  .hint-badge.empty{ opacity:.4; }
+
+  .streak-badge{ background:linear-gradient(135deg, var(--rose), var(--gold-soft)); color:#1a0a2e; padding:8px 16px; border-radius:99px; font-weight:700; font-family:'Space Grotesk',sans-serif; font-size:13px; }
+
+  @keyframes spin{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
+  .spinner{ display:inline-block; width:16px; height:16px; border:2px solid rgba(0,217,255,.3); border-top:2px solid var(--cyan); border-radius:50%; animation:spin .8s linear infinite; }
+
+  .fade-in-slow{ animation:revealUp 1s cubic-bezier(.2,.8,.3,1) forwards; }
+
+  /* hard mode: subtle wobble on option text */
+  @keyframes wobble{ 0%,100%{ transform:translateX(0) rotate(0deg); } 25%{ transform:translateX(-1px) rotate(-.4deg); } 75%{ transform:translateX(1px) rotate(.4deg); } }
+  .opt-btn.hard-mode .opt-text{ animation:wobble 1.2s ease-in-out infinite; display:inline-block; }
+
   .seal-score{ font-size:30px; font-weight:700; line-height:1; }
   .seal-of{ font-size:12px; opacity:.8; margin-top:2px; }
   .seal-gold{ color:var(--gold-soft); }
@@ -259,6 +361,19 @@
   .grade-text{ margin-top:4px; font-size:18px; font-weight:600; font-family:'Kanit', sans-serif; }
   .grade-sub{ color:var(--paper-mute); font-size:13.5px; margin-top:4px; }
   .result-student{ margin-top:14px; font-size:12px; color:var(--paper-mute); background:var(--ink-700); border:1px solid var(--ink-600); padding:6px 14px; border-radius:99px; }
+  .practice-banner{ margin-top:14px; font-size:12px; font-weight:700; color:var(--ink-900); background:var(--cyan); padding:7px 14px; border-radius:10px; text-align:center; }
+  .badge-row{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:16px; }
+  .badge-chip{
+    position:relative; overflow:hidden; display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700;
+    padding:6px 12px; border-radius:99px; background:linear-gradient(135deg, var(--ink-700), var(--ink-600));
+    border:1px solid var(--gold-soft); color:var(--gold-soft);
+  }
+  .badge-chip::after{
+    content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
+    background:linear-gradient(115deg, transparent, rgba(255,255,255,.55), transparent);
+    transform:skewX(-18deg); animation:badgeShimmer 2.6s ease-in-out infinite;
+  }
+  @keyframes badgeShimmer{ 0%{ left:-60%; } 40%{ left:130%; } 100%{ left:130%; } }
 
   .flag-banner{ margin-top:18px; padding:12px 14px; border-radius:12px; background:rgba(255,61,119,.1); border:1px solid rgba(255,61,119,.35); font-size:13px; color:#ffc9d2; }
   .viol-banner{ margin-top:18px; padding:12px 14px; border-radius:12px; background:rgba(255,138,61,.08); border:1px solid rgba(255,138,61,.3); font-size:13px; color:var(--amber); }
@@ -324,6 +439,45 @@
   .toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(10px); background:var(--ink-700); border:1px solid var(--ink-600); color:var(--paper); padding:11px 18px; border-radius:99px; font-size:13px; opacity:0; transition:opacity .25s, transform .25s; z-index:130; }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
+  /* ---------- dark mode ---------- */
+  body.dark{ --ink-900:#050318; --ink-800:#0d0725; --ink-700:#18103a; --paper:#e8e5f0; --paper-mute:#a8a0c8; }
+  .mode-toggle{ position:fixed; top:18px; right:18px; z-index:65; width:44px; height:44px; border-radius:99px; background:var(--ink-700); border:1.5px solid var(--ink-600); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:20px; transition:transform .12s, background .2s; }
+  .mode-toggle:hover{ background:var(--ink-600); }
+  .mode-toggle:active{ transform:scale(.96); }
+
+  /* ---------- avatar badge ---------- */
+  .avatar-badge{ position:fixed; top:18px; left:18px; z-index:65; width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg, var(--rose), var(--cyan)); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:18px; color:#fff; box-shadow:0 0 16px -2px var(--rose); text-transform:uppercase; }
+
+  /* ---------- category band ---------- */
+  .cat-band{ position:absolute; top:0; left:0; right:0; height:6px; background:currentColor; opacity:.6; }
+
+  /* ---------- timer display ---------- */
+  .timer-display{ position:fixed; top:18px; right:68px; z-index:65; font-family:'Space Grotesk', sans-serif; font-weight:700; color:var(--cyan); font-size:16px; padding:6px 12px; background:var(--ink-700); border:1px solid var(--ink-600); border-radius:8px; }
+
+  /* ---------- streak badge ---------- */
+  .streak-badge{ display:inline-block; font-family:'Space Grotesk', sans-serif; font-weight:700; color:var(--rose); margin-left:6px; animation:streakPulse .6s ease-in-out; }
+  @keyframes streakPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.15); } }
+
+  /* ---------- hint button ---------- */
+  .hint-btn{ position:fixed; bottom:28px; left:50%; transform:translateX(-50%); z-index:60; padding:10px 16px; background:linear-gradient(135deg, var(--gold), var(--gold-soft)); border:none; border-radius:99px; color:#2a1604; font-family:'Kanit', sans-serif; font-weight:600; font-size:14px; cursor:pointer; display:flex; align-items:center; gap:6px; box-shadow:0 8px 20px -6px var(--gold); transition:transform .12s; }
+  .hint-btn:hover{ transform:translateX(-50%) scale(1.05); }
+  .hint-btn:active{ transform:translateX(-50%) scale(.98); }
+  .hint-btn:disabled{ opacity:.4; cursor:default; }
+  .hint-count{ font-size:12px; opacity:.8; }
+
+  /* ---------- keyboard hint ---------- */
+  .key-hint{ position:absolute; top:8px; right:8px; font-size:9px; color:var(--paper-mute); letter-spacing:.05em; font-family:'Space Grotesk', sans-serif; }
+
+  /* ---------- enhanced particles ---------- */
+  @keyframes particleFloat{ 0%{ opacity:1; transform:translateY(0) rotateZ(0deg); } 100%{ opacity:0; transform:translateY(var(--float-y)) rotateZ(var(--float-rot)); } }
+  @keyframes particleExplode{ 0%{ opacity:1; transform:translate(0,0) scale(1); } 100%{ opacity:0; transform:translate(var(--explode-x), var(--explode-y)) scale(0); } }
+
+  /* ---------- page transitions ---------- */
+  .fade-exit{ animation:fadeExit .25s ease forwards; }
+  @keyframes fadeExit{ from{ opacity:1; } to{ opacity:0; } }
+  .fade-enter{ animation:fadeEnter .25s ease forwards; }
+  @keyframes fadeEnter{ from{ opacity:0; } to{ opacity:1; } }
+
   @media (max-width:600px){
     .stat-grid{ grid-template-columns:repeat(2,1fr); }
     .row2{ grid-template-columns:1fr; }
@@ -332,18 +486,39 @@
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
   }
+  .difficulty-btn{ background:var(--ink-700); border:1.5px solid var(--ink-600); color:var(--paper); border-radius:10px; font-family:'Kanit', sans-serif; font-weight:600; cursor:pointer; transition:all .12s; }
+  .difficulty-btn:hover{ border-color:var(--cyan); }
+  .difficulty-btn.active{ background:linear-gradient(135deg, var(--cyan), var(--teal)); color:#06231f; border-color:transparent; box-shadow:0 0 12px -2px var(--cyan); }
+
   ::selection{ background:rgba(255,178,61,.35); }
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <div class="splash-mark">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#FFD166" stroke-width="1.8"/><path d="M9 12.3l2 2 4-4.6" stroke="#FFD166" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="splash-text">VOCAB BEAT</div>
+  <div class="splash-dots"><span></span><span></span><span></span></div>
+</div>
+
+<button id="btnSound" class="sound-toggle" type="button" aria-label="เปิด/ปิดเสียง"></button>
+
 <div class="bg-fx" aria-hidden="true">
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
   <div class="blob blob-3"></div>
   <div class="blob blob-4"></div>
   <div class="grid-floor"></div>
+  <div class="floaty floaty-1">★</div>
+  <div class="floaty floaty-2">♪</div>
+  <div class="floaty floaty-3">✦</div>
+  <div class="floaty floaty-4">♫</div>
 </div>
 <div class="grain" aria-hidden="true"></div>
+
+<button class="mode-toggle" id="modeToggle" title="Dark/Light mode">🌙</button>
+<div class="avatar-badge" id="avatarBadge">-</div>
 
 <!-- ================= START SCREEN ================= -->
 <div id="screenStart" class="wrap">
@@ -352,7 +527,10 @@
       <div class="ticket-head">
         <span class="eyebrow brand-mark reveal" style="animation-delay:.05s;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#FFB23D" stroke-width="1.6"/><path d="M9 12.3l2 2 4-4.6" stroke="#FFB23D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Sealed Exam · ม.6 English
+          <span id="eyebrowText"></span>
+          <span class="mascot" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="10" rx="4" stroke="#00D9FF" stroke-width="1.6"/><circle cx="8.5" cy="13" r="1.4" fill="#00D9FF"/><circle cx="15.5" cy="13" r="1.4" fill="#FF3D77"/><path d="M12 8V5M9.5 5h5" stroke="#00D9FF" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </span>
         </span>
         <h1 class="title-lg reveal" style="animation-delay:.13s;">แบบทดสอบปิดผนึก<br><span class="gold-text">VOCAB BEAT</span></h1>
         <p class="subtitle reveal" style="animation-delay:.2s;">ทดสอบคำศัพท์ Vocab Beat Set 15 และสำนวนภาษาอังกฤษ 44 สำนวน &nbsp;•&nbsp; รวม 20 คะแนน &nbsp;•&nbsp; สุ่มข้อสอบใหม่ทุกครั้ง</p>
@@ -385,8 +563,35 @@
             </select>
           </div>
         </div>
+        <div class="field" style="margin-top:24px;">
+          <label style="font-size:12px; color:var(--paper-mute); margin-bottom:10px; display:block; font-weight:600;">ระดับความยาก</label>
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="difficulty-btn" data-level="easy" style="flex:1; padding:10px;">ง่าย (15 ข้อ)</button>
+            <button type="button" class="difficulty-btn active" data-level="normal" style="flex:1; padding:10px;">ปกติ (20 ข้อ)</button>
+            <button type="button" class="difficulty-btn" data-level="hard" style="flex:1; padding:10px;">ยาก (25 ข้อ)</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fCategory">เลือกหมวดหมู่ (ตัวเลือก)</label>
+          <select id="fCategory">
+            <option value="">ทั้งหมด</option>
+            <option value="vocab">คำศัพท์ Set 15</option>
+            <option value="greet">ทักทาย</option>
+            <option value="thanks">ขอบคุณ-ขอโทษ</option>
+            <option value="help">ขอความช่วยเหลือ</option>
+            <option value="careful">แปลระวัง</option>
+            <option value="dont">สำนวน Don't</option>
+            <option value="it">สำนวน It / It's</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:14px; margin-top:14px; font-size:12px; color:var(--paper-mute); flex-wrap:wrap;">
+          <span>💡 ใบ้: <span id="hintStatus">2</span>/2</span>
+          <span>🔊 <input type="checkbox" id="soundToggle" checked style="vertical-align:middle; cursor:pointer;" title="เปิด/ปิดเสียง"> เสียง</span>
+          <span>📖 <input type="checkbox" id="studyToggle" style="vertical-align:middle; cursor:pointer;" title="ดูเฉลยช้าลง"> โหมดศึกษา</span>
+        </div>
         <div class="err-text" id="formErr"></div>
         <button class="btn btn-gold btn-block" id="btnStart" style="margin-top:8px;">เริ่มทำข้อสอบ</button>
+        <button class="btn btn-ghost btn-block" id="btnPractice" style="margin-top:10px;">โหมดฝึกซ้อม (ไม่ล็อกจอ ไม่นับคะแนนทางการ)</button>
 
         <div class="lock-note">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 10V8a6 6 0 1112 0v2M5 10h14a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9a1 1 0 011-1z" stroke="#FFB23D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -404,7 +609,14 @@
   <div class="quiz-top">
     <div class="stub"><span id="qIndex">1</span>/<span id="qTotal">20</span></div>
     <div class="progress-track" id="progressTrack"></div>
-    <div class="fs-status"><span class="fs-dot"></span><span>ป้องกันทุจริต</span></div>
+    <div class="fs-status"><span class="fs-dot"></span><span id="fsStatusText">ป้องกันทุจริต</span></div>
+  </div>
+  <div class="quiz-meta">
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button class="hint-badge" id="btnHint" title="เปิดเผยชื่อหมวดหมู่"><span id="hintIcon">💡</span> <span id="hintText">2</span></button>
+      <div class="streak-badge"><span id="streakCount">0</span> 🔥</div>
+    </div>
+    <div class="timer" id="quizTimer">00:00</div>
   </div>
 
   <div class="center-grow">
@@ -419,11 +631,37 @@
   </div>
 </div>
 
-<!-- ================= RESULT SCREEN ================= -->
+<!-- ================= MODALS ================= -->
+<button class="settings-btn" id="btnKeyboardHelp" title="คีย์บอร์ด ?">?</button>
+
+<div class="modal-backdrop hidden" id="keyboardHelpModal">
+  <div class="keyboard-help-modal fade-up">
+    <h2>⌨️ คีย์บอร์ดลัด</h2>
+    <div class="keyboard-help-item"><kbd>↑↓</kbd><span>เลือกตัวเลือกข้างบน/ล่าง</span></div>
+    <div class="keyboard-help-item"><kbd>←→</kbd><span>ไปข้อก่อนหน้า/ข้อต่อไป</span></div>
+    <div class="keyboard-help-item"><kbd>1-4</kbd><span>กด 1-4 เลือก ก-ง</span></div>
+    <div class="keyboard-help-item"><kbd>Enter</kbd><span>ตอบข้อสอบ</span></div>
+    <div class="keyboard-help-item"><kbd>H</kbd><span>ใช้ Hint</span></div>
+    <div class="keyboard-help-item"><kbd>?</kbd><span>เปิด/ปิดหน้านี้</span></div>
+    <button class="btn btn-ghost btn-small" style="width:100%;margin-top:16px;" onclick="$('keyboardHelpModal').classList.add('hidden')">ปิด</button>
+  </div>
+</div>
+
+<!-- ================= HINT MODAL ================= -->
+<div id="hintModal" class="lock-overlay hidden" style="z-index:100;">
+  <div class="lock-card fade-up">
+    <div style="font-size:32px;margin-bottom:12px;">💡</div>
+    <h3 style="color:var(--paper);">ใบ้ช่วย</h3>
+    <div id="hintContent" style="color:var(--paper-mute);margin-top:12px;line-height:1.6;font-size:14px;"></div>
+    <button class="btn btn-ghost btn-small" style="width:100%;margin-top:16px;" onclick="$('hintModal').classList.add('hidden')">ปิด</button>
+  </div>
+</div>
+
 <div id="screenResult" class="wrap hidden">
-  <div class="ticket-card">
+  <div class="ticket-card" id="resultCard">
     <div class="ticket-head">
       <span class="eyebrow">ผลการสอบ</span>
+      <div id="practiceBanner" class="practice-banner hidden">โหมดฝึกซ้อม — ไม่นับเป็นคะแนนทางการ ไม่บันทึกลงระบบ</div>
       <div class="result-top">
         <div class="seal-wrap" id="resultSealWrap">
           <div class="seal" id="resultSeal">
@@ -435,6 +673,7 @@
         <div class="grade-text" id="resultGrade"></div>
         <div class="grade-sub" id="resultGradeSub"></div>
         <div class="result-student" id="resultStudent"></div>
+        <div id="badgeRow" class="badge-row"></div>
       </div>
       <div id="flagBanner" class="flag-banner hidden"></div>
       <div id="violBanner" class="viol-banner hidden"></div>
@@ -449,7 +688,8 @@
       <button class="btn btn-ghost btn-block review-toggle" id="btnToggleReview">ดูเฉลยรายข้อ</button>
       <div class="review-list hidden" id="reviewList"></div>
 
-      <button class="btn btn-gold btn-block" id="btnFinishReset" style="margin-top:22px;">เสร็จสิ้น — ส่งต่อให้คนถัดไป</button>
+      <button class="btn btn-ghost btn-block" id="btnCertificate" style="margin-top:14px;">🎖️ ดาวน์โหลดใบประกาศผล</button>
+      <button class="btn btn-gold btn-block" id="btnFinishReset" style="margin-top:10px;">เสร็จสิ้น — ส่งต่อให้คนถัดไป</button>
     </div>
   </div>
 </div>
@@ -629,12 +869,33 @@ var state = {
   violationLog:[],
   answered:[],
   startTime:0,
+  elapsedSeconds:0,
   inQuiz:false,
   finished:false,
-  locked:false
+  locked:false,
+  practice:false,
+  streak:0,
+  maxStreak:0,
+  hintsRemaining:2,
+  hintsUsed:[],
+  selectedCategory:"",
+  difficulty:"normal",
+  studyMode:false,
+  soundEnabled:true,
+  totalQuestions:20
 };
 var lastViolationTime = 0;
 var adminSort = {key:"score", dir:"desc"};
+var timerInterval = null;
+var darkMode = false;
+try{ darkMode = localStorage.getItem("darkMode")==="true"; }catch(e){}
+var HINT_COUNT = 2;
+var DIFFICULTY_SETTINGS = {
+  easy: {count: 15, label: "ง่าย"},
+  normal: {count: 20, label: "ปกติ"},
+  hard: {count: 25, label: "ยาก"}
+};
+try{ state.soundEnabled = localStorage.getItem("vocabbeat_sound_pref") !== "off"; }catch(e){}
 
 /* ===================== HELPERS ===================== */
 function $(id){ return document.getElementById(id); }
@@ -650,6 +911,65 @@ function showScreen(name){
   ["screenStart","screenQuiz","screenResult","screenAdmin"].forEach(function(id){
     $(id).classList.toggle("hidden", id.toLowerCase() !== ("screen"+name).toLowerCase());
   });
+}
+
+/* ===================== SOUND + HAPTICS ===================== */
+var audioCtx = null;
+function getAudioCtx(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ audioCtx = null; }
+  }
+  return audioCtx;
+}
+function playTone(freq, dur, type, delay, vol){
+  if(!state.soundEnabled) return;
+  var ctx = getAudioCtx();
+  if(!ctx) return;
+  try{
+    var t0 = ctx.currentTime + (delay||0);
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(vol||0.12, t0+0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0+dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t0); osc.stop(t0+dur+0.02);
+  }catch(e){}
+}
+function sfxClick(){ playTone(720,0.07,"square",0,0.06); }
+function sfxCorrect(){ playTone(880,0.12,"sine",0,0.1); playTone(1318,0.16,"sine",0.08,0.1); }
+function sfxWrong(){ playTone(180,0.22,"sawtooth",0,0.09); }
+function sfxFanfare(){
+  [523,659,784,1047].forEach(function(f,i){ playTone(f,0.22,"triangle",i*0.1,0.09); });
+}
+function playSound(type){
+  if(type === "correct") sfxCorrect();
+  else if(type === "wrong") sfxWrong();
+  else if(type === "hint") playTone(600,0.12,"triangle",0,0.08);
+  else if(type === "click") sfxClick();
+}
+function buzz(pattern){
+  if(navigator.vibrate){ try{ navigator.vibrate(pattern); }catch(e){} }
+}
+function toggleSound(){
+  state.soundEnabled = !state.soundEnabled;
+  try{ localStorage.setItem("vocabbeat_sound_pref", state.soundEnabled?"on":"off"); }catch(e){}
+  updateSoundBtn();
+  syncSoundControls();
+  if(state.soundEnabled) sfxClick();
+}
+function syncSoundControls(){
+  var cb = $("soundToggle");
+  if(cb) cb.checked = state.soundEnabled;
+}
+function updateSoundBtn(){
+  var btn = $("btnSound");
+  if(!btn) return;
+  btn.innerHTML = state.soundEnabled
+    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+    : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 }
 
 /* ===================== FULLSCREEN (cross-browser) ===================== */
@@ -680,7 +1000,7 @@ function isFS(){
 function logViolation(reason){
   var now = Date.now();
   if(now - lastViolationTime < 1200) return;
-  if(!state.inQuiz || state.finished) return;
+  if(!state.inQuiz || state.finished || state.practice) return;
   lastViolationTime = now;
   state.violations++;
   state.violationLog.push({reason:reason, time:new Date().toISOString()});
@@ -701,6 +1021,63 @@ function logViolation(reason){
     $("lockOverlay").classList.remove("hidden");
   }
 }
+
+function burstParticles(btn){
+  var rect = btn.getBoundingClientRect();
+  var cx = rect.left + rect.width/2;
+  var cy = rect.top + rect.height/2;
+  for(var i=0;i<12;i++){
+    var part = document.createElement("div");
+    part.className = "particle";
+    var angle = (i/12)*Math.PI*2;
+    var dist = 80 + Math.random()*60;
+    var px = Math.cos(angle)*dist;
+    var py = Math.sin(angle)*dist*0.6;
+    part.style.left = cx + "px";
+    part.style.top = cy + "px";
+    part.style.setProperty("--px", px.toFixed(0)+"px");
+    part.style.setProperty("--py", py.toFixed(0)+"px");
+    part.style.background = ["#FF3D77","#00D9FF","#FFD166","#B26BFF","#4DFF8C","#3DA9FF"][i%6];
+    document.body.appendChild(part);
+    setTimeout(function(n){ n.remove(); }, 700, part);
+  }
+}
+
+function updateAvatar(){
+  var ab = $("avatarBadge");
+  if(!ab) return;
+  var first = (state.student.first || "?");
+  var last = (state.student.last || "");
+  var letters = (first[0] || "") + (last[0] || "");
+  ab.textContent = letters ? letters.substring(0,2).toUpperCase() : "?";
+}
+
+function updateStreakDisplay(){
+  var count = $("streakCount");
+  count.textContent = state.streak;
+  if(state.streak > 0) count.parentElement.classList.add("badge-pulse");
+  setTimeout(function(){ count.parentElement.classList.remove("badge-pulse"); }, 500);
+}
+
+function useHint(){
+  if(state.hintsRemaining <= 0 || !state.inQuiz) return;
+  var q = state.questions[state.currentIndex];
+  var meta = CATEGORY_META[q.cat];
+  state.hintsRemaining--;
+  state.hintsUsed.push(state.currentIndex);
+  $("hintText").textContent = state.hintsRemaining;
+  $("btnHint").classList.toggle("empty", state.hintsRemaining === 0);
+  var preview = q.askEnglish ? q.prompt.substring(0,3) : q.prompt.substring(0,4);
+  var msg = "หมวดหมู่: " + meta.label + " | คำแรก: " + preview;
+  $("hintContent").textContent = msg;
+  $("hintModal").classList.remove("hidden");
+  playSound("hint");
+}
+
+$("btnHint").addEventListener("click", useHint);
+$("btnKeyboardHelp").addEventListener("click", function(){
+  $("keyboardHelpModal").classList.toggle("hidden");
+});
 
 $("btnResume").addEventListener("click", function(){
   $("lockOverlay").classList.add("hidden");
@@ -726,8 +1103,31 @@ document.addEventListener("copy", function(e){ if(state.inQuiz){ e.preventDefaul
 document.addEventListener("cut", function(e){ if(state.inQuiz) e.preventDefault(); });
 document.addEventListener("paste", function(e){ if(state.inQuiz) e.preventDefault(); });
 document.addEventListener("keydown", function(e){
-  if(!state.inQuiz) return;
   var k = (e.key || "").toLowerCase();
+  
+  // Help modal toggle (?)
+  if(k === "?" && !e.ctrlKey && !e.metaKey){
+    e.preventDefault();
+    var modal = $("keyboardHelpModal");
+    modal.classList.toggle("hidden");
+    return;
+  }
+  
+  if(!state.inQuiz) return;
+  
+  // Hint (H key)
+  if(k === "h"){ e.preventDefault(); useHint(); return; }
+  
+  // Keyboard navigation during quiz
+  var btns = $("qOptions").children;
+  if(k === "arrowup"){ e.preventDefault(); var idx = Array.prototype.findIndex.call(btns, b => b === document.activeElement); if(idx > 0) btns[idx-1].focus(); else if(btns.length) btns[btns.length-1].focus(); return; }
+  if(k === "arrowdown"){ e.preventDefault(); var idx = Array.prototype.findIndex.call(btns, b => b === document.activeElement); if(idx >= 0 && idx < btns.length-1) btns[idx+1].focus(); else if(btns.length) btns[0].focus(); return; }
+  if(k === "enter"){ e.preventDefault(); if(document.activeElement && document.activeElement.classList.contains("opt-btn")) document.activeElement.click(); return; }
+  
+  // Number keys 1-4 for options
+  if(k >= "1" && k <= "4"){ e.preventDefault(); var idx = parseInt(k)-1; if(btns[idx]) btns[idx].click(); return; }
+  
+  // DevTools and suspicious shortcuts
   var devtoolKey = e.key === "F12" || ((e.ctrlKey||e.metaKey) && e.shiftKey && (k==="i"||k==="j"||k==="c"));
   var blockedCtrl = (e.ctrlKey||e.metaKey) && (k==="u"||k==="s"||k==="p"||k==="f"||k==="c"||k==="a");
   if(devtoolKey || blockedCtrl){
@@ -736,10 +1136,10 @@ document.addEventListener("keydown", function(e){
   }
 });
 window.addEventListener("beforeunload", function(e){
-  if(state.inQuiz && !state.finished){ e.preventDefault(); e.returnValue=""; }
+  if(state.inQuiz && !state.finished && !state.practice){ e.preventDefault(); e.returnValue=""; }
 });
 window.addEventListener("popstate", function(){
-  if(state.inQuiz && !state.finished){
+  if(state.inQuiz && !state.finished && !state.practice){
     history.pushState({exam:true}, "", location.href);
     logViolation("พยายามกดปุ่มย้อนกลับระหว่างทำข้อสอบ");
   }
@@ -747,7 +1147,19 @@ window.addEventListener("popstate", function(){
 
 /* ===================== QUIZ BUILD / RENDER ===================== */
 function buildQuiz(){
-  var pool = shuffle(QUESTION_BANK).slice(0, TOTAL_QUESTIONS);
+  // Filter by category if one is selected
+  var sourceBank = QUESTION_BANK;
+  if(state.selectedCategory && state.selectedCategory !== ""){
+    var filtered = QUESTION_BANK.filter(function(x){ return x.cat === state.selectedCategory; });
+    if(filtered.length >= 4) sourceBank = filtered;
+  }
+  // Determine how many questions based on difficulty and available pool
+  var diffSetting = DIFFICULTY_SETTINGS[state.difficulty] || DIFFICULTY_SETTINGS.normal;
+  var wantCount = diffSetting.count;
+  var poolSize = Math.min(wantCount, sourceBank.length);
+  state.totalQuestions = poolSize;
+
+  var pool = shuffle(sourceBank).slice(0, poolSize);
   state.questions = pool.map(function(item){
     var askEnglish = Math.random() < 0.5; // true: show english, pick thai meaning
     var promptText = askEnglish ? item.e : item.t;
@@ -755,9 +1167,12 @@ function buildQuiz(){
     var seen = {};
     seen[correctAnswer.trim().toLowerCase()] = true;
     var distractors = [];
-    var others = shuffle(QUESTION_BANK.filter(function(x){ return x !== item; }));
-    for(var i=0;i<others.length && distractors.length<3;i++){
-      var val = askEnglish ? others[i].t : others[i].e;
+    // Build distractors preferring same-category, fall back to whole bank
+    var sameCat = shuffle(QUESTION_BANK.filter(function(x){ return x !== item && x.cat === item.cat; }));
+    var anyOther = shuffle(QUESTION_BANK.filter(function(x){ return x !== item; }));
+    var candidates = sameCat.concat(anyOther);
+    for(var i=0;i<candidates.length && distractors.length<3;i++){
+      var val = askEnglish ? candidates[i].t : candidates[i].e;
       var key = val.trim().toLowerCase();
       if(!seen[key]){ seen[key]=true; distractors.push(val); }
     }
@@ -797,7 +1212,7 @@ function renderQuestion(){
   optWrap.innerHTML = "";
   q.options.forEach(function(opt, i){
     var btn = document.createElement("button");
-    btn.className = "opt-btn";
+    btn.className = "opt-btn" + (state.difficulty === "hard" ? " hard-mode" : "");
     btn.type = "button";
     btn.dataset.value = opt;
     var letter = document.createElement("span");
@@ -830,6 +1245,17 @@ function selectOption(opt, btnEl){
   if(correct) state.score++;
   state.answered.push({ prompt:q.prompt, askEnglish:q.askEnglish, correctAnswer:q.correctAnswer, chosen:opt, correct:correct, cat:q.cat });
 
+  if(correct){
+    state.streak++;
+    if(state.streak > state.maxStreak) state.maxStreak = state.streak;
+    playSound("correct");
+    burstParticles(btnEl);
+  } else {
+    state.streak = 0;
+    playSound("wrong");
+  }
+  updateStreakDisplay();
+
   Array.prototype.forEach.call($("qOptions").children, function(b){
     b.disabled = true;
     var label = b.dataset.value;
@@ -838,15 +1264,17 @@ function selectOption(opt, btnEl){
     else if(b === btnEl){ b.classList.add("opt-wrong"); icon.textContent = "✕"; }
   });
 
+  // Study mode: longer pause so students can absorb the correct answer
+  var advanceDelay = state.studyMode ? 1800 : 800;
   setTimeout(function(){
     state.locked = false;
     state.currentIndex++;
-    if(state.currentIndex >= TOTAL_QUESTIONS) finishExam(false);
+    if(state.currentIndex >= state.totalQuestions) finishExam(false);
     else renderQuestion();
-  }, 800);
+  }, advanceDelay);
 }
 
-function startExam(){
+function startExam(practice){
   var first = $("fFirst").value.trim();
   var last = $("fLast").value.trim();
   var no = $("fNo").value.trim();
@@ -857,8 +1285,19 @@ function startExam(){
     card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
     return;
   }
+  sfxClick();
   $("formErr").textContent = "";
   state.student = {first:first, last:last, no:no, cls:cls};
+  state.practice = !!practice;
+  state.streak = 0;
+  state.maxStreak = 0;
+  state.hintsRemaining = HINT_COUNT;
+  state.hintsUsed = [];
+  updateStreakDisplay();
+  updateAvatar();
+  // Reset hint badge UI
+  $("hintText").textContent = state.hintsRemaining;
+  $("btnHint").classList.toggle("empty", state.hintsRemaining === 0);
   buildQuiz();
   state.currentIndex = 0;
   state.score = 0;
@@ -868,17 +1307,38 @@ function startExam(){
   state.finished = false;
   state.inQuiz = true;
   state.startTime = Date.now();
+  $("qTotal").textContent = state.totalQuestions;
   var track = $("progressTrack");
   track.innerHTML = "";
-  for(var i=0;i<TOTAL_QUESTIONS;i++){
+  for(var i=0;i<state.totalQuestions;i++){
     var seg = document.createElement("div");
     seg.className = "seg";
     track.appendChild(seg);
   }
+  var fsText = $("fsStatusText");
+  var fsDot = document.querySelector(".fs-dot");
+  if(state.practice){
+    fsText.textContent = "โหมดฝึกซ้อม";
+    fsDot.style.background = "var(--cyan)";
+    fsDot.style.boxShadow = "0 0 6px var(--cyan)";
+  } else {
+    fsText.textContent = "ป้องกันทุจริต";
+    fsDot.style.background = "var(--green)";
+    fsDot.style.boxShadow = "0 0 6px var(--green)";
+  }
   showScreen("Quiz");
   renderQuestion();
-  try{ history.pushState({exam:true}, "", location.href); }catch(e){}
-  if(fsSupported()) requestFS(document.documentElement);
+  if(timerInterval) clearInterval(timerInterval);
+  $("quizTimer").textContent = "00:00";
+  timerInterval = setInterval(function(){
+    var sec = Math.floor((Date.now()-state.startTime)/1000);
+    var m = Math.floor(sec/60), s = sec%60;
+    $("quizTimer").textContent = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  }, 1000);
+  if(!state.practice){
+    try{ history.pushState({exam:true}, "", location.href); }catch(e){}
+    if(fsSupported()) requestFS(document.documentElement);
+  }
 }
 
 /* ===================== RESULT ===================== */
@@ -894,6 +1354,7 @@ function loadResults(){
 function finishExam(flagged){
   state.inQuiz = false;
   state.finished = true;
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
   var durationSec = Math.round((Date.now()-state.startTime)/1000);
   var record = {
     id: Date.now() + "-" + Math.random().toString(36).slice(2,7),
@@ -902,13 +1363,15 @@ function finishExam(flagged){
     no: state.student.no,
     cls: state.student.cls,
     score: state.score,
-    total: TOTAL_QUESTIONS,
+    total: state.totalQuestions,
     violations: state.violations,
     flagged: !!flagged,
     durationSec: durationSec,
+    maxStreak: state.maxStreak,
+    practice: !!state.practice,
     timestamp: new Date().toISOString()
   };
-  saveResult(record);
+  if(!state.practice) saveResult(record);
   $("lockOverlay").classList.add("hidden");
   exitFS();
   showScreen("Result");
@@ -938,22 +1401,62 @@ function fireConfetti(){
 
 function renderResult(record){
   var pct = Math.round(record.score/record.total*100);
-  $("resultScore").textContent = record.score + "/" + record.total;
   $("resultPercent").textContent = pct + "%";
   $("resultStudent").textContent = record.first + " " + record.last + " · เลขที่ " + record.no + " · " + record.cls;
+
+  $("practiceBanner").classList.toggle("hidden", !record.practice);
+  $("btnFinishReset").textContent = record.practice ? "เสร็จสิ้นการฝึกซ้อม" : "เสร็จสิ้น — ส่งต่อให้คนถัดไป";
 
   var sealWrap = $("resultSealWrap");
   sealWrap.className = "seal-wrap";
   void sealWrap.offsetWidth;
-  var gradeText, gradeSub, sealClass;
-  if(pct >= 90){ gradeText="ยอดเยี่ยมมาก 🏅"; gradeSub="แม่นทั้งคำศัพท์และสำนวน รักษามาตรฐานนี้ไว้นะ"; sealClass="seal-gold"; }
-  else if(pct >= 70){ gradeText="ดีมาก 👍"; gradeSub="พื้นฐานแน่น เหลืออีกนิดเดียวถึงเต็ม"; sealClass="seal-teal"; }
-  else if(pct >= 50){ gradeText="ผ่านเกณฑ์ 🙂"; gradeSub="ลองทบทวนสำนวนที่พลาดอีกรอบ"; sealClass="seal-sky"; }
-  else{ gradeText="ควรทบทวนเพิ่มเติม 📘"; gradeSub="กลับไปอ่านชีท Vocab Beat และสำนวนอีกครั้งนะ"; sealClass="seal-amber"; }
+  var gradeText, gradeSub, sealClass, glowColor;
+  if(pct >= 90){ gradeText="ยอดเยี่ยมมาก 🏅"; gradeSub="แม่นทั้งคำศัพท์และสำนวน รักษามาตรฐานนี้ไว้นะ"; sealClass="seal-gold"; glowColor="rgba(255,209,102,.5)"; }
+  else if(pct >= 70){ gradeText="ดีมาก 👍"; gradeSub="พื้นฐานแน่น เหลืออีกนิดเดียวถึงเต็ม"; sealClass="seal-teal"; glowColor="rgba(0,229,199,.45)"; }
+  else if(pct >= 50){ gradeText="ผ่านเกณฑ์ 🙂"; gradeSub="ลองทบทวนสำนวนที่พลาดอีกรอบ"; sealClass="seal-sky"; glowColor="rgba(61,169,255,.4)"; }
+  else{ gradeText="ควรทบทวนเพิ่มเติม 📘"; gradeSub="กลับไปอ่านชีท Vocab Beat และสำนวนอีกครั้งนะ"; sealClass="seal-amber"; glowColor="rgba(255,138,61,.4)"; }
   sealWrap.classList.add(sealClass);
   $("resultGrade").textContent = gradeText;
   $("resultGradeSub").textContent = gradeSub;
-  if(pct >= 70 && !record.flagged) fireConfetti();
+  $("resultCard").style.boxShadow = "0 24px 70px -28px rgba(0,0,0,.8), 0 0 70px -16px " + glowColor + ", inset 0 1px 0 rgba(255,255,255,.04)";
+
+  // count-up animation for the score
+  var scoreEl = $("resultScore");
+  var startT = null, dur = 650;
+  function step(ts){
+    if(!startT) startT = ts;
+    var p = Math.min(1, (ts-startT)/dur);
+    var shown = Math.round(p * record.score);
+    scoreEl.textContent = shown + "/" + record.total;
+    if(p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+
+  if(pct >= 70 && !record.flagged){ fireConfetti(); sfxFanfare(); }
+  else if(!record.flagged){ playTone(330,0.25,"sine",0,0.08); }
+
+  // achievement badges
+  var badges = [];
+  if(record.score === record.total) badges.push({icon:"🏆", text:"คะแนนเต็ม"});
+  if(record.violations === 0 && !record.practice) badges.push({icon:"🛡️", text:"ไม่มีการแจ้งเตือน"});
+  if(record.durationSec > 0 && record.durationSec < 240) badges.push({icon:"⚡", text:"เร็วทันใจ"});
+  if(record.maxStreak >= 8) badges.push({icon:"🔥", text:"สตรีค "+record.maxStreak+" ข้อ"});
+  var tallyForBadge = {};
+  state.answered.forEach(function(a){
+    if(!tallyForBadge[a.cat]) tallyForBadge[a.cat] = {c:0,t:0};
+    tallyForBadge[a.cat].t++; if(a.correct) tallyForBadge[a.cat].c++;
+  });
+  var sweepCount = 0;
+  Object.keys(tallyForBadge).forEach(function(c){ if(tallyForBadge[c].t>=3 && tallyForBadge[c].c===tallyForBadge[c].t) sweepCount++; });
+  if(sweepCount > 0) badges.push({icon:"🎯", text:"เคลียร์หมวดครบ x"+sweepCount});
+  var badgeRow = $("badgeRow");
+  badgeRow.innerHTML = "";
+  badges.forEach(function(b){
+    var chip = document.createElement("div");
+    chip.className = "badge-chip";
+    chip.innerHTML = "<span>"+b.icon+"</span><span>"+b.text+"</span>";
+    badgeRow.appendChild(chip);
+  });
 
   var flagBanner = $("flagBanner");
   if(record.flagged){
@@ -1004,6 +1507,8 @@ function renderResult(record){
   });
   reviewWrap.classList.add("hidden");
   $("btnToggleReview").textContent = "ดูเฉลยรายข้อ";
+
+  window.lastResultRecord = record;
 }
 
 function escapeHtml(s){
@@ -1207,8 +1712,67 @@ $("btnClearAll").addEventListener("click", function(){
 });
 
 /* ===================== INIT ===================== */
-$("btnStart").addEventListener("click", startExam);
+Array.prototype.forEach.call(document.querySelectorAll(".difficulty-btn"), function(btn){
+  btn.addEventListener("click", function(){
+    var level = btn.getAttribute("data-level");
+    state.difficulty = level;
+    Array.prototype.forEach.call(document.querySelectorAll(".difficulty-btn"), function(b){
+      b.classList.toggle("active", b === btn);
+    });
+    sfxClick();
+  });
+});
+
+$("modeToggle").addEventListener("click", function(){
+  darkMode = !darkMode;
+  document.body.classList.toggle("dark");
+  try{ localStorage.setItem("darkMode", darkMode); }catch(e){}
+  $("modeToggle").textContent = darkMode ? "☀️" : "🌙";
+});
+
+$("soundToggle").addEventListener("change", function(){
+  state.soundEnabled = this.checked;
+  try{ localStorage.setItem("vocabbeat_sound_pref", state.soundEnabled?"on":"off"); }catch(e){}
+  updateSoundBtn();
+  if(state.soundEnabled) sfxClick();
+});
+
+$("studyToggle").addEventListener("change", function(){
+  state.studyMode = this.checked;
+});
+
+$("fCategory").addEventListener("change", function(){
+  state.selectedCategory = this.value;
+});
+
+if(darkMode) document.body.classList.add("dark");
+$("modeToggle").textContent = darkMode ? "☀️" : "🌙";
+
+$("btnStart").addEventListener("click", function(){ startExam(false); });
+$("btnPractice").addEventListener("click", function(){ startExam(true); });
 showScreen("Start");
+updateSoundBtn();
+try{ $("soundToggle").checked = state.soundEnabled; }catch(e){}
+
+
+(function typewriter(){
+  var el = $("eyebrowText");
+  if(!el) return;
+  var full = "Sealed Exam · ม.6 English";
+  var i = 0;
+  el.textContent = "";
+  var iv = setInterval(function(){
+    i++;
+    el.textContent = full.slice(0, i);
+    if(i >= full.length) clearInterval(iv);
+  }, 28);
+})();
+
+setTimeout(function(){
+  var sp = $("splash");
+  if(sp) sp.classList.add("fade-out");
+  setTimeout(function(){ if(sp) sp.remove(); }, 500);
+}, 850);
 </script>
 </body>
 </html>
